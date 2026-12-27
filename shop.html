@@ -4,105 +4,119 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Shop | The Unveiled Watchman</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Rajdhani:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --ink: #00ffff;
+      --night: #050507;
+      --card: #0c0c12;
+      --line: rgba(0, 255, 255, 0.35);
+    }
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: #050507;
-      color: #e8e4dc;
-      line-height: 1.6;
+      font-family: "Rajdhani", system-ui, sans-serif;
+      background: var(--night);
+      color: var(--ink);
+      line-height: 1.55;
     }
     header {
       text-align: center;
-      padding: 3rem 1rem 2rem;
+      padding: 3.2rem 1.2rem 1.4rem;
     }
     header h1 {
-      font-size: clamp(2.5rem, 8vw, 4rem);
-      font-weight: 200;
-      letter-spacing: 0.15em;
+      font-family: "Orbitron", sans-serif;
+      font-size: clamp(2rem, 7vw, 3.4rem);
+      font-weight: 700;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: #f7f3eb;
+      text-shadow: 0 0 12px rgba(0, 255, 255, 0.5);
     }
     header p {
-      color: #c9b896;
-      margin-top: 0.5rem;
-      letter-spacing: 0.05em;
+      margin-top: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 600;
+      font-size: 1.05rem;
+    }
+    .back {
+      display: inline-block;
+      margin-top: 1.2rem;
+      color: var(--ink);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      font-family: "Orbitron", sans-serif;
     }
     .catalog {
       max-width: 1100px;
       margin: 0 auto;
-      padding: 2rem 1.5rem 4rem;
+      padding: 1.5rem 1.2rem 3rem;
     }
-    .category {
-      margin-bottom: 4rem;
-    }
+    .category { margin-bottom: 3.2rem; }
     .category h2 {
-      font-size: 1.6rem;
-      font-weight: 300;
-      letter-spacing: 0.1em;
-      color: #f7f3eb;
-      margin-bottom: 1.5rem;
+      font-family: "Orbitron", sans-serif;
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
       text-align: center;
       text-transform: uppercase;
+      margin-bottom: 1.3rem;
+      text-shadow: 0 0 8px rgba(0, 255, 255, 0.35);
     }
     .products {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 2rem;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.2rem;
     }
     .product {
-      background: #111116;
-      border: 1px solid #2a2a32;
-      padding: 1.5rem;
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 1.2rem;
       text-align: center;
-      transition: border-color 0.3s ease;
-    }
-    .product:hover {
-      border-color: #c9b896;
+      box-shadow: 0 0 18px rgba(0, 255, 255, 0.06);
     }
     .product img {
       width: 100%;
-      height: 200px;
+      height: 180px;
       object-fit: cover;
-      margin-bottom: 1rem;
-      background: #1a1a22;
+      margin-bottom: 0.9rem;
+      background: #111;
     }
     .product h3 {
-      font-size: 1.15rem;
-      font-weight: 400;
-      margin-bottom: 0.5rem;
-      color: #f7f3eb;
-    }
-    .product p {
-      color: #b8b0a0;
+      font-family: "Orbitron", sans-serif;
       font-size: 0.95rem;
-      margin-bottom: 1rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.4rem;
     }
+    .product p { font-size: 1.05rem; margin-bottom: 0.7rem; }
     .price {
-      color: #c9b896;
-      font-size: 1.25rem;
-      margin-bottom: 1rem;
+      font-family: "Orbitron", sans-serif;
+      font-size: 1.15rem;
+      margin-bottom: 0.9rem;
+      text-shadow: 0 0 8px rgba(0, 255, 255, 0.4);
     }
     .btn {
       display: inline-block;
-      padding: 0.7rem 1.6rem;
-      border: 1px solid #c9b896;
-      color: #c9b896;
+      padding: 0.65rem 1.3rem;
+      border: 1px solid var(--ink);
+      color: var(--ink);
       text-decoration: none;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      font-size: 0.85rem;
-      transition: all 0.3s ease;
+      font-family: "Orbitron", sans-serif;
+      font-size: 0.68rem;
     }
-    .btn:hover {
-      background: #c9b896;
-      color: #050507;
-    }
+    .btn:hover { background: var(--ink); color: var(--night); }
     footer {
       text-align: center;
-      padding: 2rem 1rem 3rem;
-      color: #666;
-      font-size: 0.85rem;
+      padding: 1rem 1rem 2.5rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-family: "Orbitron", sans-serif;
+      font-size: 0.72rem;
     }
   </style>
 </head>
@@ -110,10 +124,10 @@
   <header>
     <h1>Shop</h1>
     <p>Books · Supplements · Digital Resources</p>
+    <a class="back" href="index.html">Back to the watch</a>
   </header>
 
   <section class="catalog">
-    <!-- Supplements -->
     <div class="category">
       <h2>Supplements</h2>
       <div class="products">
@@ -134,7 +148,6 @@
       </div>
     </div>
 
-    <!-- Books -->
     <div class="category">
       <h2>Books</h2>
       <div class="products">
@@ -155,7 +168,6 @@
       </div>
     </div>
 
-    <!-- Digital Downloads -->
     <div class="category">
       <h2>Digital Downloads</h2>
       <div class="products">
@@ -177,8 +189,6 @@
     </div>
   </section>
 
-  <footer>
-    The Watchman ©
-  </footer>
+  <footer>The Watchman ©</footer>
 </body>
 </html>
