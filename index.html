@@ -1,165 +1,157 @@
 <!DOCTYPE html>
-<html lang="en"><ul class="offerings"></ul>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The Watchman</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Rajdhani:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --ink: #00ffff;
+      --night: #050507;
+      --line: rgba(0, 255, 255, 0.28);
+    }
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: #050507;
-      color: #00ffff;
-      line-height: 1.6;
+      font-family: "Rajdhani", system-ui, sans-serif;
+      background: var(--night);
+      color: var(--ink);
+      line-height: 1.55;
     }
     .hero {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 2rem;
- background-image: url('cryptocontrol.-bg.jpg');
-  background-size: contain;          /* changed from cover */
-  background-position: center center; /* centers the full image */
-  background-repeat: no-repeat;
-  background-color: #050507;         /* fills empty space around the image */
-  position: relative;
-  overflow: hidden;
-}
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2.5rem 1.4rem;
+      background-image: url("cryptocontrol.-bg.jpg");
+      background-size: contain;
+      background-position: center center;
+      background-repeat: no-repeat;
+      background-color: var(--night);
+      position: relative;
     }
     .hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to bottom, rgba(5, 5, 7, 0.1) 0%, rgba(5, 5, 7, 0.2) 40%, rgba(5, 5, 7, 0.45) 100%);
-  pointer-events: none;
-}
-}
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(5, 5, 7, 0.15) 0%, rgba(5, 5, 7, 0.35) 50%, rgba(5, 5, 7, 0.72) 100%);
     }
-    .hero-content {
-      position: relative;
-      z-index: 2;
-    }
+    .hero-content { position: relative; z-index: 1; max-width: 920px; }
     h1 {
-      font-size: clamp(3rem, 10vw, 6.5rem);
-      font-weight: 200;
-      letter-spacing: 0.18em;
+      font-family: "Orbitron", sans-serif;
+      font-size: clamp(1.7rem, 5.4vw, 3.4rem);
+      font-weight: 700;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: #00ffff;
-      margin-bottom: 1rem;
-      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+      color: var(--ink);
+      line-height: 1.25;
+      text-shadow: 0 0 10px rgba(0, 255, 255, 0.55), 0 0 28px rgba(0, 255, 255, 0.25);
     }
     .subtitle {
-      font-size: 1.3rem;
-      letter-spacing: 0.08em;
-      color: #00ffff;
-      margin-bottom: 2.5rem;
-      font-weight: 300;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+      margin: 1.4rem auto 2.2rem;
+      max-width: 38rem;
+      font-size: clamp(1.15rem, 2.6vw, 1.45rem);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      text-shadow: 0 0 8px rgba(0, 255, 255, 0.35);
     }
     .btn {
       display: inline-block;
-      padding: 1rem 2.4rem;
-      border: 1px solid #00ffff;
-      color: #00ffff;
+      padding: 0.9rem 2.2rem;
+      border: 1px solid var(--ink);
+      color: var(--ink);
       text-decoration: none;
-      letter-spacing: 0.15em;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
-      font-size: 0.9rem;
-      transition: all 0.3s ease;
-      background: rgba(5, 5, 7, 0.4);
+      font-family: "Orbitron", sans-serif;
+      font-size: 0.78rem;
+      background: rgba(5, 5, 7, 0.55);
+      box-shadow: 0 0 16px rgba(0, 255, 255, 0.2);
     }
-    .btn:hover {
-      background: #00ffff;
-      color: #050507;
-    }
+    .btn:hover { background: var(--ink); color: var(--night); }
     .section {
-      max-width: 800px;
+      max-width: 760px;
       margin: 0 auto;
-      padding: 5rem 2rem;
-      text-align: center;
+      padding: 4.5rem 1.4rem 3rem;
     }
     .section h2 {
-      font-size: 2rem;
-      font-weight: 300;
-      letter-spacing: 0.1em;
-      margin-bottom: 1.5rem;
-      color: #00ffff;
+      font-family: "Orbitron", sans-serif;
+      font-size: clamp(1.2rem, 3vw, 1.7rem);
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 1.2rem;
+      text-shadow: 0 0 10px rgba(0, 255, 255, 0.4);
     }
     .bio {
-      color: #00ffff;
-      margin-bottom: 2.5rem;
-      font-size: 1.05rem;
+      text-align: center;
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
     }
     .offerings {
-  list-style: none;
-  text-align: left;
-  max-width: 500px;
-  margin: 0 0 2.5rem 2rem;   /* left side instead of centered */
-}
+      list-style: none;
+      max-width: 28rem;
+      margin: 0 auto 2.2rem;
+    }
     .offerings li {
-      padding: 0.8rem 0;
-      border-bottom: 1px solid #2a2a32;
-      color: #00ffff;
-      letter-spacing: 0.05em;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--line);
+      letter-spacing: 0.06em;
+      font-size: 1.15rem;
+      font-weight: 600;
     }
-    .offerings li::before {
-      content: "✦ ";
-      color: #00ffff;
-    }
+    .offerings li::before { content: "\2726  "; }
     .contact {
-      color: #00ffff;
-      font-size: 0.95rem;
+      text-align: center;
+      font-size: 1.05rem;
     }
-    .contact {
-  text-align: center;
-  color: #00ffff;
-  font-size: 0.95rem;
-}
+    .contact a {
+      color: var(--ink);
+      font-weight: 600;
+    }
     footer {
       text-align: center;
-      padding: 3rem 1rem;
-      color: #00ffff;
-      font-size: 0.85rem;
-      letter-spacing:0.05em;
+      padding: 2.5rem 1rem 3rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-family: "Orbitron", sans-serif;
+      font-size: 0.72rem;
     }
-      .offerings li {
-  padding: 0.8rem 0;
-  border-bottom: 1px solid #2a2a32;
-  color: #c9b896;
-  letter-spacing: 0.05em;
-  margin-bottom: 1rem;
-   }
-  </style> 
+  </style>
 </head>
 <body>
   <section class="hero">
     <div class="hero-content">
       <h1>The Watchman's Wellness Marketplace</h1>
-      <p class="subtitle"><strong>Watching · Discerning · Enlightening</strong><br><strong>with a repertoire of ancient and updated knowledge and resources to, ensure we navigate today's algorithmic asymmetry safely.</strong></p>
-      <a href="shop.html" class="btn">Enter</a>
+      <p class="subtitle">Watching · Discerning · Enlightening<br>with a repertoire of ancient and updated knowledge and resources to ensure we navigate today's algorithmic asymmetry safely.</p>
+      <a class="btn" href="shop.html">Enter</a>
     </div>
-  </section> 
- </section>
- <section class="section" id="enter">
-  <h2>The Watch Continues</h2>
-  <p class="bio">The Watchman creates educational materials focused on Biblical study, apocryphal texts, and occult knowledge paired with practical spiritual and wellness resources. Our products include digital books, books, and targeted supplements designed to support focus, health, and expanded awareness.</p>
-  
-  <ul class="offerings">
-    <li>Digital Books &amp; PDFs</li>
-    <li>Printed Books</li>
-    <li>Targeted Supplements</li>
-    <li>Biblical Study Resources</li>
-    <li>Spiritual Wellness Tools</li>
-  </ul>
+  </section>
 
-  <p class="contact">Contact: <a href="mailto:The_Broken_Chain@tutamail.com">The_Broken_Chain@tutamail.com <a href="https://www.facebook.com/TheWatchman88/">Or D.M. Us On Facebook</a></p>
-</section>
+  <section class="section" id="enter">
+    <h2>The Watch Continues</h2>
+    <p class="bio">The Watchman creates educational materials focused on Biblical study, apocryphal texts, and occult knowledge paired with practical spiritual and wellness resources. Our products include digital books, books, and targeted supplements designed to support focus, health, and expanded awareness.</p>
+    <ul class="offerings">
+      <li>Digital Books & PDFs</li>
+      <li>Printed Books</li>
+      <li>Targeted Supplements</li>
+      <li>Biblical Study Resources</li>
+      <li>Spiritual Wellness Tools</li>
+    </ul>
+    <p class="contact">
+      Contact:
+      <a href="mailto:The_Broken_Chain@tutamail.com">The_Broken_Chain@tutamail.com</a>
+      <br>
+      <a href="https://www.facebook.com/TheWatchman88/">Or D.M. Us On Facebook</a>
+    </p>
+  </section>
 
-  <footer>
-    The Watchman©
-  </footer>
+  <footer>The Watchman ©</footer>
 </body>
 </html>
