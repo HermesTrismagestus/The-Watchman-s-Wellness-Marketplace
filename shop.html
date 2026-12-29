@@ -303,7 +303,7 @@
       gridTime += 1;
     }
 
-    // Binary Pyramid behind header
+    // Binary Pyramid behind header + All-Seeing Eye
     const pyrCanvas = document.getElementById('pyramid');
     const pyrCtx = pyrCanvas.getContext('2d');
 
@@ -319,14 +319,18 @@
       const baseY = pyrCanvas.height * 0.65;
       const maxRows = 12;
       const charSize = Math.min(16, pyrCanvas.width / 48);
+      const rowHeight = charSize * 1.35;
 
       pyrCtx.font = `${charSize}px Share Tech Mono, monospace`;
       pyrCtx.textAlign = 'center';
       pyrCtx.textBaseline = 'middle';
 
+      let apexY = 0;
+
       for (let row = 0; row < maxRows; row++) {
         const count = row + 1;
-        const y = baseY - (maxRows - row) * (charSize * 1.35);
+        const y = baseY - (maxRows - row) * rowHeight;
+        if (row === 0) apexY = y;
         const spacing = charSize * 1.15;
         const startX = centerX - ((count - 1) * spacing) / 2;
 
@@ -335,13 +339,53 @@
           const bit = Math.random() > 0.5 ? '1' : '0';
           const colr = randomColor();
           pyrCtx.fillStyle = colr;
-          pyrCtx.shadowBlur = 4;
+          pyrCtx.shadowBlur = 8;
           pyrCtx.shadowColor = colr;
-          pyrCtx.globalAlpha = 0.18 + Math.random() * 0.12;
+          pyrCtx.globalAlpha = 0.55 + Math.random() * 0.25; // much brighter
           pyrCtx.fillText(bit, x, y);
         }
       }
       pyrCtx.globalAlpha = 1;
+
+      // All-Seeing Eye on top of the pyramid (blended but visible)
+      const eyeY = apexY - charSize * 2.2;
+      const eyeSize = charSize * 2.8;
+
+      pyrCtx.save();
+      pyrCtx.globalAlpha = 0.65;
+      pyrCtx.shadowBlur = 12;
+      pyrCtx.shadowColor = '#00ffff';
+      pyrCtx.strokeStyle = '#00ffff';
+      pyrCtx.fillStyle = 'rgba(0, 255, 255, 0.15)';
+      pyrCtx.lineWidth = 1.4;
+
+      // Outer eye shape (almond)
+      pyrCtx.beginPath();
+      pyrCtx.ellipse(centerX, eyeY, eyeSize * 0.85, eyeSize * 0.42, 0, 0, Math.PI * 2);
+      pyrCtx.stroke();
+      pyrCtx.fill();
+
+      // Iris / pupil
+      pyrCtx.beginPath();
+      pyrCtx.arc(centerX, eyeY, eyeSize * 0.22, 0, Math.PI * 2);
+      pyrCtx.fillStyle = '#00ffff';
+      pyrCtx.globalAlpha = 0.85;
+      pyrCtx.fill();
+
+      // Inner pupil
+      pyrCtx.beginPath();
+      pyrCtx.arc(centerX, eyeY, eyeSize * 0.1, 0, Math.PI * 2);
+      pyrCtx.fillStyle = '#050507';
+      pyrCtx.fill();
+
+      // Subtle highlight
+      pyrCtx.beginPath();
+      pyrCtx.arc(centerX - eyeSize * 0.06, eyeY - eyeSize * 0.05, eyeSize * 0.04, 0, Math.PI * 2);
+      pyrCtx.fillStyle = '#ffffff';
+      pyrCtx.globalAlpha = 0.6;
+      pyrCtx.fill();
+
+      pyrCtx.restore();
     }
 
     // Floating Sacred Geometry Numbers (a little faster)
