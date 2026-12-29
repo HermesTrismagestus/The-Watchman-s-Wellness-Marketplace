@@ -277,7 +277,7 @@
       gridTime += 1;
     }
 
-    // Bigger, brighter Binary Pyramid — base touches the digital road, eye above title TC
+    // Binary Pyramid with eye in the gap between crypto banner and title
     const pyrCanvas = document.getElementById('pyramid');
     const pyrCtx = pyrCanvas.getContext('2d');
 
@@ -295,13 +295,13 @@
       const h = pyrCanvas.height;
       const centerX = w / 2;
 
-      // Bigger triangle: more rows, larger chars
-      const maxRows = 18;
-      const charSize = Math.min(22, w / 38);
-      const rowHeight = charSize * 1.22;
-      // Base sits near the grid vanishing point so the bottom of the triangle meets the road
-      const vpY = h * 0.55;
-      const baseY = vpY + 10;
+      const maxRows = 16;
+      const charSize = Math.min(20, w / 42);
+      const rowHeight = charSize * 1.2;
+
+      // Target eye around y = 250 so it sits in the gap under the 280px banner and above the title
+      const targetEyeY = 255;
+      const baseY = targetEyeY + charSize * 2.2 + (maxRows * rowHeight);
 
       pyrCtx.font = `${charSize}px Share Tech Mono, monospace`;
       pyrCtx.textAlign = 'center';
@@ -317,30 +317,30 @@
         const startX = centerX - ((count - 1) * spacing) / 2;
 
         for (let col = 0; col < count; col++) {
-          const x = startX + col * spacing + Math.sin(pyramidTime * 0.05 + row + col) * 0.6;
+          const x = startX + col * spacing + Math.sin(pyramidTime * 0.05 + row + col) * 0.5;
           const bit = Math.random() > 0.5 ? '1' : '0';
           const colr = randomColor();
           pyrCtx.fillStyle = colr;
           pyrCtx.shadowBlur = 10;
           pyrCtx.shadowColor = colr;
-          pyrCtx.globalAlpha = 0.70 + Math.random() * 0.25; // brighter
+          pyrCtx.globalAlpha = 0.68 + Math.random() * 0.25;
           pyrCtx.fillText(bit, x, y);
         }
       }
       pyrCtx.globalAlpha = 1;
       pyramidTime += 1;
 
-      // Eye higher so it sits clearly above the TC of the title
-      const eyeY = Math.min(apexY - charSize * 2.8, 220);
-      const eyeSize = charSize * 2.6;
+      // Eye positioned in the gap under the crypto banner, above the word Watchman
+      const eyeY = targetEyeY;
+      const eyeSize = charSize * 2.4;
 
       pyrCtx.save();
-      pyrCtx.globalAlpha = 0.75;
-      pyrCtx.shadowBlur = 20;
+      pyrCtx.globalAlpha = 0.78;
+      pyrCtx.shadowBlur = 22;
       pyrCtx.shadowColor = '#00ffff';
       pyrCtx.strokeStyle = '#00ffff';
-      pyrCtx.fillStyle = 'rgba(0, 255, 255, 0.18)';
-      pyrCtx.lineWidth = 1.6;
+      pyrCtx.fillStyle = 'rgba(0, 255, 255, 0.20)';
+      pyrCtx.lineWidth = 1.7;
 
       pyrCtx.beginPath();
       pyrCtx.ellipse(centerX, eyeY, eyeSize * 0.9, eyeSize * 0.42, 0, 0, Math.PI * 2);
@@ -350,7 +350,7 @@
       pyrCtx.beginPath();
       pyrCtx.arc(centerX, eyeY, eyeSize * 0.22, 0, Math.PI * 2);
       pyrCtx.fillStyle = '#00ffff';
-      pyrCtx.globalAlpha = 0.9;
+      pyrCtx.globalAlpha = 0.92;
       pyrCtx.fill();
 
       pyrCtx.beginPath();
@@ -361,7 +361,7 @@
       pyrCtx.beginPath();
       pyrCtx.arc(centerX - eyeSize * 0.06, eyeY - eyeSize * 0.05, eyeSize * 0.04, 0, Math.PI * 2);
       pyrCtx.fillStyle = '#ffffff';
-      pyrCtx.globalAlpha = 0.65;
+      pyrCtx.globalAlpha = 0.7;
       pyrCtx.fill();
 
       pyrCtx.restore();
@@ -392,7 +392,7 @@
         vy: (Math.random() - 0.5) * 0.42,
         num: sacredNums[Math.floor(Math.random() * sacredNums.length)],
         size: 12 + Math.random() * 16,
-        opacity: 0.28 + Math.random() * 0.35, // brighter
+        opacity: 0.32 + Math.random() * 0.38,
         rot: Math.random() * Math.PI * 2,
         rotSpeed: (Math.random() - 0.5) * 0.008,
         color: randomColor()
@@ -417,7 +417,7 @@
         sacredCtx.font = `${p.size}px Orbitron, Share Tech Mono, monospace`;
         sacredCtx.fillStyle = p.color;
         sacredCtx.globalAlpha = p.opacity;
-        sacredCtx.shadowBlur = 8;
+        sacredCtx.shadowBlur = 9;
         sacredCtx.shadowColor = p.color;
         sacredCtx.textAlign = 'center';
         sacredCtx.textBaseline = 'middle';
