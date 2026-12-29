@@ -279,7 +279,7 @@
       gridTime += 1;
     }
 
-    // Binary Pyramid at the vanishing point of the digital grid + All-Seeing Eye
+    // Binary Pyramid + All-Seeing Eye positioned above the title (eye above the T/C area)
     const pyrCanvas = document.getElementById('pyramid');
     const pyrCtx = pyrCanvas.getContext('2d');
 
@@ -296,13 +296,13 @@
       const w = pyrCanvas.width;
       const h = pyrCanvas.height;
       const centerX = w / 2;
-      // Align apex near the grid vanishing point (h * 0.55)
-      const vpY = h * 0.55;
-      const maxRows = 14;
-      const charSize = Math.min(16, w / 48);
-      const rowHeight = charSize * 1.28;
-      // Base sits below the vanishing point so the pyramid points toward the end of the road
-      const baseY = vpY + (maxRows * rowHeight * 0.55);
+
+      // Position so the eye sits just above the hero title (after the ~280px banner)
+      const maxRows = 12;
+      const charSize = Math.min(15, w / 52);
+      const rowHeight = charSize * 1.25;
+      // Base lower, apex higher — target eye around y = 250–270
+      const baseY = 280 + (maxRows * rowHeight * 0.65);
 
       pyrCtx.font = `${charSize}px Share Tech Mono, monospace`;
       pyrCtx.textAlign = 'center';
@@ -314,7 +314,7 @@
         const count = row + 1;
         const y = baseY - (maxRows - row) * rowHeight;
         if (row === 0) apexY = y;
-        const spacing = charSize * 1.12;
+        const spacing = charSize * 1.1;
         const startX = centerX - ((count - 1) * spacing) / 2;
 
         for (let col = 0; col < count; col++) {
@@ -331,9 +331,9 @@
       pyrCtx.globalAlpha = 1;
       pyramidTime += 1;
 
-      // All-Seeing Eye sitting right at the vanishing point / end of the digital road
-      const eyeY = apexY - charSize * 1.8;
-      const eyeSize = charSize * 2.4;
+      // All-Seeing Eye above the title text
+      const eyeY = apexY - charSize * 1.6;
+      const eyeSize = charSize * 2.2;
 
       pyrCtx.save();
       pyrCtx.globalAlpha = 0.60;
