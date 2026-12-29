@@ -228,7 +228,7 @@
       return colorPalette[Math.floor(Math.random() * colorPalette.length)];
     }
 
-    // 3D Infinite Perspective Grid (slow motion)
+    // 3D Infinite Perspective Grid (brighter)
     const gridCanvas = document.getElementById('grid');
     const gridCtx = gridCanvas.getContext('2d');
 
@@ -247,12 +247,11 @@
       const vpX = w / 2;
       const vpY = h * 0.55;
 
-      gridCtx.strokeStyle = 'rgba(0, 229, 255, 0.28)';
-      gridCtx.lineWidth = 1;
-      gridCtx.shadowBlur = 3;
+      gridCtx.strokeStyle = 'rgba(0, 229, 255, 0.55)';
+      gridCtx.lineWidth = 1.2;
+      gridCtx.shadowBlur = 6;
       gridCtx.shadowColor = '#00e5ff';
 
-      // Horizontal receding lines (very slow motion)
       const numHoriz = 22;
       for (let i = 0; i < numHoriz; i++) {
         const t = (i / numHoriz) + (gridTime * 0.0035) % 1;
@@ -266,7 +265,6 @@
         gridCtx.stroke();
       }
 
-      // Vertical converging lines
       const numVert = 18;
       for (let i = -numVert / 2; i <= numVert / 2; i++) {
         const offset = (i / (numVert / 2)) * w * 0.9;
@@ -279,7 +277,7 @@
       gridTime += 1;
     }
 
-    // Binary Pyramid + All-Seeing Eye positioned above the title (eye above the T/C area)
+    // Bigger, brighter Binary Pyramid — base touches the digital road, eye above title TC
     const pyrCanvas = document.getElementById('pyramid');
     const pyrCtx = pyrCanvas.getContext('2d');
 
@@ -297,12 +295,13 @@
       const h = pyrCanvas.height;
       const centerX = w / 2;
 
-      // Position so the eye sits just above the hero title (after the ~280px banner)
-      const maxRows = 12;
-      const charSize = Math.min(15, w / 52);
-      const rowHeight = charSize * 1.25;
-      // Base lower, apex higher — target eye around y = 250–270
-      const baseY = 280 + (maxRows * rowHeight * 0.65);
+      // Bigger triangle: more rows, larger chars
+      const maxRows = 18;
+      const charSize = Math.min(22, w / 38);
+      const rowHeight = charSize * 1.22;
+      // Base sits near the grid vanishing point so the bottom of the triangle meets the road
+      const vpY = h * 0.55;
+      const baseY = vpY + 10;
 
       pyrCtx.font = `${charSize}px Share Tech Mono, monospace`;
       pyrCtx.textAlign = 'center';
@@ -314,65 +313,61 @@
         const count = row + 1;
         const y = baseY - (maxRows - row) * rowHeight;
         if (row === 0) apexY = y;
-        const spacing = charSize * 1.1;
+        const spacing = charSize * 1.08;
         const startX = centerX - ((count - 1) * spacing) / 2;
 
         for (let col = 0; col < count; col++) {
-          const x = startX + col * spacing + Math.sin(pyramidTime * 0.05 + row + col) * 0.5;
+          const x = startX + col * spacing + Math.sin(pyramidTime * 0.05 + row + col) * 0.6;
           const bit = Math.random() > 0.5 ? '1' : '0';
           const colr = randomColor();
           pyrCtx.fillStyle = colr;
-          pyrCtx.shadowBlur = 7;
+          pyrCtx.shadowBlur = 10;
           pyrCtx.shadowColor = colr;
-          pyrCtx.globalAlpha = 0.48 + Math.random() * 0.28;
+          pyrCtx.globalAlpha = 0.70 + Math.random() * 0.25; // brighter
           pyrCtx.fillText(bit, x, y);
         }
       }
       pyrCtx.globalAlpha = 1;
       pyramidTime += 1;
 
-      // All-Seeing Eye above the title text
-      const eyeY = apexY - charSize * 1.6;
-      const eyeSize = charSize * 2.2;
+      // Eye higher so it sits clearly above the TC of the title
+      const eyeY = Math.min(apexY - charSize * 2.8, 220);
+      const eyeSize = charSize * 2.6;
 
       pyrCtx.save();
-      pyrCtx.globalAlpha = 0.60;
-      pyrCtx.shadowBlur = 16;
+      pyrCtx.globalAlpha = 0.75;
+      pyrCtx.shadowBlur = 20;
       pyrCtx.shadowColor = '#00ffff';
       pyrCtx.strokeStyle = '#00ffff';
-      pyrCtx.fillStyle = 'rgba(0, 255, 255, 0.10)';
-      pyrCtx.lineWidth = 1.4;
+      pyrCtx.fillStyle = 'rgba(0, 255, 255, 0.18)';
+      pyrCtx.lineWidth = 1.6;
 
-      // Outer eye shape (almond)
       pyrCtx.beginPath();
-      pyrCtx.ellipse(centerX, eyeY, eyeSize * 0.85, eyeSize * 0.40, 0, 0, Math.PI * 2);
+      pyrCtx.ellipse(centerX, eyeY, eyeSize * 0.9, eyeSize * 0.42, 0, 0, Math.PI * 2);
       pyrCtx.stroke();
       pyrCtx.fill();
 
-      // Iris / pupil
       pyrCtx.beginPath();
-      pyrCtx.arc(centerX, eyeY, eyeSize * 0.20, 0, Math.PI * 2);
+      pyrCtx.arc(centerX, eyeY, eyeSize * 0.22, 0, Math.PI * 2);
       pyrCtx.fillStyle = '#00ffff';
-      pyrCtx.globalAlpha = 0.80;
+      pyrCtx.globalAlpha = 0.9;
       pyrCtx.fill();
 
-      // Inner pupil
       pyrCtx.beginPath();
-      pyrCtx.arc(centerX, eyeY, eyeSize * 0.09, 0, Math.PI * 2);
+      pyrCtx.arc(centerX, eyeY, eyeSize * 0.1, 0, Math.PI * 2);
       pyrCtx.fillStyle = '#000000';
       pyrCtx.fill();
 
-      // Subtle highlight
       pyrCtx.beginPath();
-      pyrCtx.arc(centerX - eyeSize * 0.05, eyeY - eyeSize * 0.04, eyeSize * 0.035, 0, Math.PI * 2);
+      pyrCtx.arc(centerX - eyeSize * 0.06, eyeY - eyeSize * 0.05, eyeSize * 0.04, 0, Math.PI * 2);
       pyrCtx.fillStyle = '#ffffff';
-      pyrCtx.globalAlpha = 0.50;
+      pyrCtx.globalAlpha = 0.65;
       pyrCtx.fill();
 
       pyrCtx.restore();
     }
 
-    // Floating Sacred Geometry Numbers (a little faster)
+    // Brighter floating sacred numbers
     const sacredCanvas = document.getElementById('sacred');
     const sacredCtx = sacredCanvas.getContext('2d');
 
@@ -397,7 +392,7 @@
         vy: (Math.random() - 0.5) * 0.42,
         num: sacredNums[Math.floor(Math.random() * sacredNums.length)],
         size: 12 + Math.random() * 16,
-        opacity: 0.12 + Math.random() * 0.22,
+        opacity: 0.28 + Math.random() * 0.35, // brighter
         rot: Math.random() * Math.PI * 2,
         rotSpeed: (Math.random() - 0.5) * 0.008,
         color: randomColor()
@@ -422,7 +417,7 @@
         sacredCtx.font = `${p.size}px Orbitron, Share Tech Mono, monospace`;
         sacredCtx.fillStyle = p.color;
         sacredCtx.globalAlpha = p.opacity;
-        sacredCtx.shadowBlur = 6;
+        sacredCtx.shadowBlur = 8;
         sacredCtx.shadowColor = p.color;
         sacredCtx.textAlign = 'center';
         sacredCtx.textBaseline = 'middle';
@@ -431,7 +426,6 @@
       });
     }
 
-    // Animation loops
     setInterval(drawGrid, 30);
     setInterval(drawPyramid, 140);
     setInterval(drawSacred, 40);
