@@ -24,14 +24,13 @@
     }
 
     /* Full-page background canvases */
-    #rain, #currents, #sacred {
+    #grid, #sacred {
       position: fixed;
       top: 0; left: 0;
       width: 100%; height: 100%;
       z-index: 1;
       pointer-events: none;
     }
-    #currents { z-index: 2; }
     #sacred { z-index: 3; }
 
     .page-content {
@@ -161,8 +160,7 @@
   </style>
 </head>
 <body>
-  <canvas id="rain"></canvas>
-  <canvas id="currents"></canvas>
+  <canvas id="grid"></canvas>
   <canvas id="sacred"></canvas>
 
   <div class="page-content">
@@ -197,7 +195,7 @@
   </div>
 
   <script>
-    // Color palette: mostly electric blue, then green, then glowing white
+    // Color palette for numbers only
     const colorPalette = [
       '#00e5ff', '#00e5ff', '#00e5ff', '#00ffff', '#00ffff', '#0088ff',
       '#00ff88', '#00ffaa', '#39ff14', '#00ff66',
@@ -208,85 +206,46 @@
       return colorPalette[Math.floor(Math.random() * colorPalette.length)];
     }
 
-    // Binary Rain (softer, more continuous infinite feel)
-    const rainCanvas = document.getElementById('rain');
-    const rainCtx = rainCanvas.getContext('2d');
+    // Infinite Gridlines (subtle, slowly drifting for forever look)
+    const gridCanvas = document.getElementById('grid');
+    const gridCtx = gridCanvas.getContext('2d');
 
-    function resizeRain() {
-      rainCanvas.width = window.innerWidth;
-      rainCanvas.height = window.innerHeight;
+    function resizeGrid() {
+      gridCanvas.width = window.innerWidth;
+      gridCanvas.height = window.innerHeight;
     }
-    resizeRain();
+    resizeGrid();
 
-    const fontSize = Math.max(12, Math.min(16, window.innerWidth / 50));
-    let columns = Math.floor(rainCanvas.width / fontSize);
-    let drops = Array(columns).fill(1);
-    const chars = '01'.split('');
+    let gridOffset = 0;
+    const gridSize = 40;
 
-    function drawRain() {
-      rainCtx.fillStyle = 'rgba(0, 0, 0, 0.04)'; // softer fade
-      rainCtx.fillRect(0, 0, rainCanvas.width, rainCanvas.height);
-      rainCtx.font = fontSize + 'px Share Tech Mono, monospace';
+    function drawGrid() {
+      gridCtx.clearRect(0, 0, gridCanvas.width, gridCanvas.height);
+      gridCtx.strokeStyle = 'rgba(0, 229, 255, 0.12)';
+      gridCtx.lineWidth = 1;
 
-      for (let i = 0; i < drops.length; i++) {
-        const text = chars[Math.floor(Math.random() * chars.length)];
-        rainCtx.fillStyle = randomColor();
-        rainCtx.globalAlpha = 0.35; // softened
-        rainCtx.shadowBlur = 4;
-        rainCtx.shadowColor = rainCtx.fillStyle;
-        rainCtx.fillText(text, i * fontSize, drops[i] * fontSize);
-        if (drops[i] * fontSize > rainCanvas.height && Math.random() > 0.975) {
-          drops[i] = 0;
-        }
-        drops[i]++;
+      const offsetX = gridOffset % gridSize;
+      const offsetY = gridOffset % gridSize;
+
+      // Vertical lines
+      for (let x = -gridSize + offsetX; x < gridCanvas.width + gridSize; x += gridSize) {
+        gridCtx.beginPath();
+        gridCtx.moveTo(x, 0);
+        gridCtx.lineTo(x, gridCanvas.height);
+        gridCtx.stroke();
       }
-      rainCtx.globalAlpha = 1;
-    }
-
-    // Electrical Currents (softer)
-    const currCanvas = document.getElementById('currents');
-    const currCtx = currCanvas.getContext('2d');
-
-    function resizeCurr() {
-      currCanvas.width = window.innerWidth;
-      currCanvas.height = window.innerHeight;
-    }
-    resizeCurr();
-
-    function drawBolt(x1, y1, x2, y2, segments = 10) {
-      currCtx.beginPath();
-      currCtx.moveTo(x1, y1);
-      const dx = (x2 - x1) / segments;
-      const dy = (y2 - y1) / segments;
-      for (let i = 1; i < segments; i++) {
-        const ox = (Math.random() - 0.5) * 35;
-        const oy = (Math.random() - 0.5) * 35;
-        currCtx.lineTo(x1 + dx * i + ox, y1 + dy * i + oy);
+      // Horizontal lines
+      for (let y = -gridSize + offsetY; y < gridCanvas.height + gridSize; y += gridSize) {
+        gridCtx.beginPath();
+        gridCtx.moveTo(0, y);
+        gridCtx.lineTo(gridCanvas.width, y);
+        gridCtx.stroke();
       }
-      currCtx.lineTo(x2, y2);
-      const col = randomColor();
-      currCtx.strokeStyle = col;
-      currCtx.lineWidth = 1 + Math.random() * 1.2;
-      currCtx.shadowBlur = 8;
-      currCtx.shadowColor = col;
-      currCtx.globalAlpha = 0.18 + Math.random() * 0.22; // softened
-      currCtx.stroke();
-      currCtx.globalAlpha = 1;
+
+      gridOffset += 0.15; // slow infinite drift
     }
 
-    function animateCurrents() {
-      currCtx.clearRect(0, 0, currCanvas.width, currCanvas.height);
-      if (Math.random() > 0.75) { // less frequent
-        const side = Math.random();
-        if (side < 0.5) {
-          drawBolt(0, Math.random() * currCanvas.height, currCanvas.width * 0.7, Math.random() * currCanvas.height);
-        } else {
-          drawBolt(currCanvas.width, Math.random() * currCanvas.height, currCanvas.width * 0.3, Math.random() * currCanvas.height);
-        }
-      }
-    }
-
-    // Binary Pyramid behind header (softer)
+    // Binary Pyramid behind header (colors kept)
     const pyrCanvas = document.getElementById('pyramid');
     const pyrCtx = pyrCanvas.getContext('2d');
 
@@ -320,14 +279,14 @@
           pyrCtx.fillStyle = colr;
           pyrCtx.shadowBlur = 4;
           pyrCtx.shadowColor = colr;
-          pyrCtx.globalAlpha = 0.12 + Math.random() * 0.1; // much softer
+          pyrCtx.globalAlpha = 0.18 + Math.random() * 0.12;
           pyrCtx.fillText(bit, x, y);
         }
       }
       pyrCtx.globalAlpha = 1;
     }
 
-    // Floating Sacred Geometry Numbers (softer, more infinite continuous drift)
+    // Floating Sacred Geometry Numbers (colors kept)
     const sacredCanvas = document.getElementById('sacred');
     const sacredCtx = sacredCanvas.getContext('2d');
 
@@ -344,15 +303,15 @@
     ];
 
     const particles = [];
-    for (let i = 0; i < 55; i++) { // slightly more for infinite feel
+    for (let i = 0; i < 48; i++) {
       particles.push({
         x: Math.random() * window.innerWidth,
         y: Math.random() * window.innerHeight,
-        vx: (Math.random() - 0.5) * 0.25, // slower
-        vy: (Math.random() - 0.5) * 0.25,
+        vx: (Math.random() - 0.5) * 0.22,
+        vy: (Math.random() - 0.5) * 0.22,
         num: sacredNums[Math.floor(Math.random() * sacredNums.length)],
         size: 12 + Math.random() * 16,
-        opacity: 0.08 + Math.random() * 0.18, // softer
+        opacity: 0.12 + Math.random() * 0.22,
         rot: Math.random() * Math.PI * 2,
         rotSpeed: (Math.random() - 0.5) * 0.005,
         color: randomColor()
@@ -366,7 +325,6 @@
         p.y += p.vy;
         p.rot += p.rotSpeed;
 
-        // seamless infinite wrap
         if (p.x < -60) p.x = sacredCanvas.width + 60;
         if (p.x > sacredCanvas.width + 60) p.x = -60;
         if (p.y < -60) p.y = sacredCanvas.height + 60;
@@ -388,18 +346,14 @@
     }
 
     // Animation loops
-    setInterval(drawRain, 55);
-    setInterval(animateCurrents, 160);
+    setInterval(drawGrid, 30);
     setInterval(drawPyramid, 220);
     setInterval(drawSacred, 40);
 
     window.addEventListener('resize', () => {
-      resizeRain();
-      resizeCurr();
+      resizeGrid();
       resizePyr();
       resizeSacred();
-      columns = Math.floor(rainCanvas.width / fontSize);
-      drops = Array(columns).fill(1);
     });
   </script>
 </body>
