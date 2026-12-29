@@ -24,7 +24,7 @@
     }
 
     /* Full-page background canvases */
-    #rain, #currents {
+    #rain, #currents, #sacred {
       position: fixed;
       top: 0; left: 0;
       width: 100%; height: 100%;
@@ -32,6 +32,7 @@
       pointer-events: none;
     }
     #currents { z-index: 2; }
+    #sacred { z-index: 3; }
 
     .page-content {
       position: relative;
@@ -49,7 +50,19 @@
       position: relative;
     }
 
-    .hero-content { max-width: 920px; }
+    #pyramid {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .hero-content { 
+      max-width: 920px; 
+      position: relative;
+      z-index: 5;
+    }
 
     h1 {
       font-family: "Orbitron", sans-serif;
@@ -150,9 +163,11 @@
 <body>
   <canvas id="rain"></canvas>
   <canvas id="currents"></canvas>
+  <canvas id="sacred"></canvas>
 
   <div class="page-content">
     <section class="hero">
+      <canvas id="pyramid"></canvas>
       <div class="hero-content">
         <h1>The Watchman's Wellness Marketplace<br>Co.</h1>
         <p class="subtitle">Watching · Discerning · Enlightening<br>with a repertoire of ancient and updated knowledge and resources to ensure we navigate today's algorithmic asymmetry safely.</p>
@@ -253,12 +268,112 @@
       }
     }
 
+    // Binary Pyramid behind header
+    const pyrCanvas = document.getElementById('pyramid');
+    const pyrCtx = pyrCanvas.getContext('2d');
+
+    function resizePyr() {
+      pyrCanvas.width = pyrCanvas.offsetWidth;
+      pyrCanvas.height = pyrCanvas.offsetHeight;
+    }
+    resizePyr();
+
+    function drawPyramid() {
+      pyrCtx.clearRect(0, 0, pyrCanvas.width, pyrCanvas.height);
+      const centerX = pyrCanvas.width / 2;
+      const baseY = pyrCanvas.height * 0.72;
+      const maxRows = 14;
+      const charSize = Math.min(18, pyrCanvas.width / 42);
+
+      pyrCtx.font = `${charSize}px Share Tech Mono, monospace`;
+      pyrCtx.textAlign = 'center';
+      pyrCtx.textBaseline = 'middle';
+      pyrCtx.fillStyle = 'rgba(0, 229, 255, 0.28)';
+      pyrCtx.shadowBlur = 8;
+      pyrCtx.shadowColor = '#00e5ff';
+
+      for (let row = 0; row < maxRows; row++) {
+        const count = row + 1;
+        const y = baseY - (maxRows - row) * (charSize * 1.35);
+        const spacing = charSize * 1.15;
+        const startX = centerX - ((count - 1) * spacing) / 2;
+
+        for (let col = 0; col < count; col++) {
+          const x = startX + col * spacing;
+          const bit = Math.random() > 0.5 ? '1' : '0';
+          pyrCtx.fillText(bit, x, y);
+        }
+      }
+    }
+
+    // Floating Sacred Geometry Numbers
+    const sacredCanvas = document.getElementById('sacred');
+    const sacredCtx = sacredCanvas.getContext('2d');
+
+    function resizeSacred() {
+      sacredCanvas.width = window.innerWidth;
+      sacredCanvas.height = window.innerHeight;
+    }
+    resizeSacred();
+
+    const sacredNums = [
+      '1','1','2','3','5','8','13','21','34','55','89','144',
+      '3','6','9','12','24','36','72','108','144','216','432',
+      '7','11','13','22','33','40','49','77','111','222','333'
+    ];
+
+    const particles = [];
+    for (let i = 0; i < 42; i++) {
+      particles.push({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+        num: sacredNums[Math.floor(Math.random() * sacredNums.length)],
+        size: 14 + Math.random() * 18,
+        opacity: 0.15 + Math.random() * 0.35,
+        rot: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - 0.5) * 0.008
+      });
+    }
+
+    function drawSacred() {
+      sacredCtx.clearRect(0, 0, sacredCanvas.width, sacredCanvas.height);
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.rotSpeed;
+
+        if (p.x < -50) p.x = sacredCanvas.width + 50;
+        if (p.x > sacredCanvas.width + 50) p.x = -50;
+        if (p.y < -50) p.y = sacredCanvas.height + 50;
+        if (p.y > sacredCanvas.height + 50) p.y = -50;
+
+        sacredCtx.save();
+        sacredCtx.translate(p.x, p.y);
+        sacredCtx.rotate(p.rot);
+        sacredCtx.font = `${p.size}px Orbitron, Share Tech Mono, monospace`;
+        sacredCtx.fillStyle = `rgba(0, 229, 255, ${p.opacity})`;
+        sacredCtx.shadowBlur = 12;
+        sacredCtx.shadowColor = '#00e5ff';
+        sacredCtx.textAlign = 'center';
+        sacredCtx.textBaseline = 'middle';
+        sacredCtx.fillText(p.num, 0, 0);
+        sacredCtx.restore();
+      });
+    }
+
+    // Animation loops
     setInterval(drawRain, 55);
     setInterval(animateCurrents, 130);
+    setInterval(drawPyramid, 180);
+    setInterval(drawSacred, 40);
 
     window.addEventListener('resize', () => {
       resizeRain();
       resizeCurr();
+      resizePyr();
+      resizeSacred();
       columns = Math.floor(rainCanvas.width / fontSize);
       drops = Array(columns).fill(1);
     });
