@@ -286,7 +286,7 @@
       gridTime += 1;
     }
 
-    // Binary Pyramid behind header (colors kept)
+    // Binary Pyramid behind header (brighter + animated + All-Seeing Eye)
     const pyrCanvas = document.getElementById('pyramid');
     const pyrCtx = pyrCanvas.getContext('2d');
 
@@ -296,35 +296,82 @@
     }
     resizePyr();
 
+    let pyramidTime = 0;
+
     function drawPyramid() {
       pyrCtx.clearRect(0, 0, pyrCanvas.width, pyrCanvas.height);
       const centerX = pyrCanvas.width / 2;
       const baseY = pyrCanvas.height * 0.72;
       const maxRows = 14;
       const charSize = Math.min(18, pyrCanvas.width / 42);
+      const rowHeight = charSize * 1.35;
 
       pyrCtx.font = `${charSize}px Share Tech Mono, monospace`;
       pyrCtx.textAlign = 'center';
       pyrCtx.textBaseline = 'middle';
 
+      let apexY = 0;
+
       for (let row = 0; row < maxRows; row++) {
         const count = row + 1;
-        const y = baseY - (maxRows - row) * (charSize * 1.35);
+        const y = baseY - (maxRows - row) * rowHeight;
+        if (row === 0) apexY = y;
         const spacing = charSize * 1.15;
         const startX = centerX - ((count - 1) * spacing) / 2;
 
         for (let col = 0; col < count; col++) {
-          const x = startX + col * spacing;
+          const x = startX + col * spacing + Math.sin(pyramidTime * 0.05 + row + col) * 0.6; // subtle movement
           const bit = Math.random() > 0.5 ? '1' : '0';
           const colr = randomColor();
           pyrCtx.fillStyle = colr;
-          pyrCtx.shadowBlur = 4;
+          pyrCtx.shadowBlur = 7;
           pyrCtx.shadowColor = colr;
-          pyrCtx.globalAlpha = 0.18 + Math.random() * 0.12;
+          pyrCtx.globalAlpha = 0.50 + Math.random() * 0.30; // brighter
           pyrCtx.fillText(bit, x, y);
         }
       }
       pyrCtx.globalAlpha = 1;
+      pyramidTime += 1;
+
+      // All-Seeing Eye on top of the pyramid
+      const eyeY = apexY - charSize * 2.3;
+      const eyeSize = charSize * 2.6;
+
+      pyrCtx.save();
+      pyrCtx.globalAlpha = 0.62;
+      pyrCtx.shadowBlur = 14;
+      pyrCtx.shadowColor = '#00ffff';
+      pyrCtx.strokeStyle = '#00ffff';
+      pyrCtx.fillStyle = 'rgba(0, 255, 255, 0.12)';
+      pyrCtx.lineWidth = 1.5;
+
+      // Outer eye shape (almond)
+      pyrCtx.beginPath();
+      pyrCtx.ellipse(centerX, eyeY, eyeSize * 0.85, eyeSize * 0.42, 0, 0, Math.PI * 2);
+      pyrCtx.stroke();
+      pyrCtx.fill();
+
+      // Iris / pupil
+      pyrCtx.beginPath();
+      pyrCtx.arc(centerX, eyeY, eyeSize * 0.22, 0, Math.PI * 2);
+      pyrCtx.fillStyle = '#00ffff';
+      pyrCtx.globalAlpha = 0.82;
+      pyrCtx.fill();
+
+      // Inner pupil
+      pyrCtx.beginPath();
+      pyrCtx.arc(centerX, eyeY, eyeSize * 0.1, 0, Math.PI * 2);
+      pyrCtx.fillStyle = '#000000';
+      pyrCtx.fill();
+
+      // Subtle highlight
+      pyrCtx.beginPath();
+      pyrCtx.arc(centerX - eyeSize * 0.06, eyeY - eyeSize * 0.05, eyeSize * 0.04, 0, Math.PI * 2);
+      pyrCtx.fillStyle = '#ffffff';
+      pyrCtx.globalAlpha = 0.55;
+      pyrCtx.fill();
+
+      pyrCtx.restore();
     }
 
     // Floating Sacred Geometry Numbers (a little faster)
@@ -388,7 +435,7 @@
 
     // Animation loops
     setInterval(drawGrid, 30);
-    setInterval(drawPyramid, 220);
+    setInterval(drawPyramid, 140); // faster for more movement
     setInterval(drawSacred, 40);
 
     window.addEventListener('resize', () => {
