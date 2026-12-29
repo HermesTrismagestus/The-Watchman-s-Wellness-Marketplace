@@ -206,7 +206,7 @@
       return colorPalette[Math.floor(Math.random() * colorPalette.length)];
     }
 
-    // Infinite Gridlines (subtle, slowly drifting for forever look)
+    // Infinite Gridlines (brighter, slowly drifting for forever look)
     const gridCanvas = document.getElementById('grid');
     const gridCtx = gridCanvas.getContext('2d');
 
@@ -221,8 +221,10 @@
 
     function drawGrid() {
       gridCtx.clearRect(0, 0, gridCanvas.width, gridCanvas.height);
-      gridCtx.strokeStyle = 'rgba(0, 229, 255, 0.12)';
-      gridCtx.lineWidth = 1;
+      gridCtx.strokeStyle = 'rgba(0, 229, 255, 0.32)'; // brighter
+      gridCtx.lineWidth = 1.2;
+      gridCtx.shadowBlur = 4;
+      gridCtx.shadowColor = '#00e5ff';
 
       const offsetX = gridOffset % gridSize;
       const offsetY = gridOffset % gridSize;
