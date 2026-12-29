@@ -6,61 +6,62 @@
   <title>The Watchman</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Rajdhani:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     :root {
-      --ink: #00ffff;
-      --night: #050507;
-      --line: rgba(0, 255, 255, 0.28);
+      --ink: #00e5ff;
+      --night: #000000;
+      --line: rgba(0, 229, 255, 0.35);
+      --glow: #00ffff;
     }
-    body {
-      font-family: "Rajdhani", system-ui, sans-serif;
+    html, body {
       background: var(--night);
       color: var(--ink);
+      font-family: "Rajdhani", system-ui, sans-serif;
       line-height: 1.55;
+      min-height: 100%;
     }
+
+    /* Full-page background canvases */
+    #rain, #currents {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+    #currents { z-index: 2; }
+
+    .page-content {
+      position: relative;
+      z-index: 10;
+    }
+
     .hero {
       min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
       padding: 2.5rem 1.4rem;
-      background-image: url("cryptocontrol.-bg.jpg");
-      background-size: contain;
-      background-position: center center;
-      background-repeat: no-repeat;
-      background-color: var(--night);
       position: relative;
-      overflow: hidden;
     }
-    .hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to bottom, rgba(5, 5, 7, 0.2) 0%, rgba(5, 5, 7, 0.4) 50%, rgba(5, 5, 7, 0.75) 100%);
-      z-index: 0;
-    }
-    #rain {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 1;
-      pointer-events: none;
-    }
-    .hero-content { position: relative; z-index: 2; max-width: 920px; }
+
+    .hero-content { max-width: 920px; }
+
     h1 {
       font-family: "Orbitron", sans-serif;
       font-size: clamp(1.7rem, 5.4vw, 3.4rem);
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--ink);
+      color: var(--glow);
       line-height: 1.25;
-      text-shadow: 0 0 10px rgba(0, 255, 255, 0.55), 0 0 28px rgba(0, 255, 255, 0.25), 0 2px 16px #050507;
+      text-shadow: 0 0 15px var(--glow), 0 0 40px #0088ff, 0 2px 16px #000;
     }
+
     .subtitle {
       margin: 1.4rem auto 2.2rem;
       max-width: 38rem;
@@ -68,8 +69,9 @@
       font-weight: 500;
       letter-spacing: 0.04em;
       color: var(--ink);
-      text-shadow: 0 0 8px rgba(0, 255, 255, 0.35), 0 2px 12px #050507;
+      text-shadow: 0 0 10px rgba(0, 229, 255, 0.5), 0 2px 12px #000;
     }
+
     .btn {
       display: inline-block;
       padding: 0.9rem 2.2rem;
@@ -80,15 +82,18 @@
       text-transform: uppercase;
       font-family: "Orbitron", sans-serif;
       font-size: 0.78rem;
-      background: rgba(5, 5, 7, 0.55);
-      box-shadow: 0 0 16px rgba(0, 255, 255, 0.2);
+      background: rgba(0, 0, 0, 0.6);
+      box-shadow: 0 0 20px rgba(0, 229, 255, 0.35);
+      transition: all 0.2s;
     }
-    .btn:hover { background: var(--ink); color: var(--night); }
+    .btn:hover { background: var(--ink); color: #000; box-shadow: 0 0 30px var(--ink); }
+
     .section {
       max-width: 760px;
       margin: 0 auto;
       padding: 4.5rem 1.4rem 3rem;
     }
+
     .section h2 {
       font-family: "Orbitron", sans-serif;
       font-size: clamp(1.2rem, 3vw, 1.7rem);
@@ -97,13 +102,16 @@
       text-transform: uppercase;
       text-align: center;
       margin-bottom: 1.2rem;
-      text-shadow: 0 0 10px rgba(0, 255, 255, 0.4);
+      text-shadow: 0 0 12px rgba(0, 229, 255, 0.5);
     }
+
     .bio {
       text-align: center;
       font-size: 1.2rem;
       margin-bottom: 2rem;
+      text-shadow: 0 0 8px rgba(0, 229, 255, 0.3);
     }
+
     .offerings {
       list-style: none;
       max-width: 28rem;
@@ -116,7 +124,8 @@
       font-size: 1.15rem;
       font-weight: 600;
     }
-    .offerings li::before { content: "\2726  "; }
+    .offerings li::before { content: "\2726  "; color: var(--ink); }
+
     .contact {
       text-align: center;
       font-size: 1.05rem;
@@ -124,7 +133,9 @@
     .contact a {
       color: var(--ink);
       font-weight: 600;
+      text-shadow: 0 0 8px rgba(0, 229, 255, 0.4);
     }
+
     footer {
       text-align: center;
       padding: 2.5rem 1rem 3rem;
@@ -132,75 +143,125 @@
       text-transform: uppercase;
       font-family: "Orbitron", sans-serif;
       font-size: 0.72rem;
+      text-shadow: 0 0 8px rgba(0, 229, 255, 0.4);
     }
   </style>
 </head>
 <body>
-  <section class="hero">
-    <canvas id="rain" aria-hidden="true"></canvas>
-    <div class="hero-content">
-      <h1>The Watchman's Wellness Marketplace<br>Co.</h1>
-      <p class="subtitle">Watching · Discerning · Enlightening<br>with a repertoire of ancient and updated knowledge and resources to ensure we navigate today's algorithmic asymmetry safely.</p>
-      <a class="btn" href="shop.html">Enter</a>
-    </div>
-  </section>
+  <canvas id="rain"></canvas>
+  <canvas id="currents"></canvas>
 
-  <section class="section" id="enter">
-    <h2>The Watch Continues</h2>
-    <p class="bio">The Watchman creates educational materials focused on Biblical study, apocryphal texts, and occult knowledge paired with practical spiritual and wellness resources. Our products include digital books, books, and targeted supplements designed to support focus, health, and expanded awareness.</p>
-    <ul class="offerings">
-      <li>Digital Books & PDFs</li>
-      <li>Printed Books</li>
-      <li>Targeted Supplements</li>
-      <li>Biblical Study Resources</li>
-      <li>Spiritual Wellness Tools</li>
-    </ul>
-    <p class="contact">
-      Contact:
-      <a href="mailto:The_Broken_Chain@tutamail.com">The_Broken_Chain@tutamail.com</a>
-      <br>
-      <a href="https://www.facebook.com/TheWatchman88/">Or D.M. Us On Facebook</a>
-    </p>
-  </section>
+  <div class="page-content">
+    <section class="hero">
+      <div class="hero-content">
+        <h1>The Watchman's Wellness Marketplace<br>Co.</h1>
+        <p class="subtitle">Watching · Discerning · Enlightening<br>with a repertoire of ancient and updated knowledge and resources to ensure we navigate today's algorithmic asymmetry safely.</p>
+        <a class="btn" href="shop.html">Enter</a>
+      </div>
+    </section>
 
-  <footer>The Watchman ©</footer>
+    <section class="section" id="enter">
+      <h2>The Watch Continues</h2>
+      <p class="bio">The Watchman creates educational materials focused on Biblical study, apocryphal texts, and occult knowledge paired with practical spiritual and wellness resources. Our products include digital books, books, and targeted supplements designed to support focus, health, and expanded awareness.</p>
+      <ul class="offerings">
+        <li>Digital Books & PDFs</li>
+        <li>Printed Books</li>
+        <li>Targeted Supplements</li>
+        <li>Biblical Study Resources</li>
+        <li>Spiritual Wellness Tools</li>
+      </ul>
+      <p class="contact">
+        Contact:
+        <a href="mailto:The_Broken_Chain@tutamail.com">The_Broken_Chain@tutamail.com</a>
+        <br>
+        <a href="https://www.facebook.com/TheWatchman88/">Or D.M. Us On Facebook</a>
+      </p>
+    </section>
+
+    <footer>The Watchman ©</footer>
+  </div>
+
   <script>
-    (function () {
-      var canvas = document.getElementById("rain");
-      if (!canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      var ctx = canvas.getContext("2d");
-      var fontSize = 16;
-      var drops = [];
+    // Binary Rain
+    const rainCanvas = document.getElementById('rain');
+    const rainCtx = rainCanvas.getContext('2d');
 
-      function size() {
-        var rect = canvas.parentElement.getBoundingClientRect();
-        canvas.width = rect.width;
-        canvas.height = rect.height;
-        fontSize = rect.width < 640 ? 13 : 16;
-        var count = Math.ceil(canvas.width / fontSize);
-        drops = [];
-        for (var i = 0; i < count; i++) drops.push(Math.random() * -50);
-      }
+    function resizeRain() {
+      rainCanvas.width = window.innerWidth;
+      rainCanvas.height = window.innerHeight;
+    }
+    resizeRain();
 
-      function tick() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.font = fontSize + "px ui-monospace, monospace";
-        ctx.textAlign = "center";
-        for (var i = 0; i < drops.length; i++) {
-          var bit = Math.random() > 0.5 ? "1" : "0";
-          var bright = Math.random() > 0.94;
-          ctx.fillStyle = bright ? "#f4ffff" : "rgba(0, 255, 255, " + (0.28 + Math.random() * 0.55) + ")";
-          ctx.fillText(bit, i * fontSize + fontSize / 2, drops[i] * fontSize);
-          drops[i] += 0.45;
-          if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+    const fontSize = Math.max(12, Math.min(16, window.innerWidth / 50));
+    let columns = Math.floor(rainCanvas.width / fontSize);
+    let drops = Array(columns).fill(1);
+    const chars = '01'.split('');
+
+    function drawRain() {
+      rainCtx.fillStyle = 'rgba(0, 0, 0, 0.06)';
+      rainCtx.fillRect(0, 0, rainCanvas.width, rainCanvas.height);
+      rainCtx.fillStyle = '#00e5ff';
+      rainCtx.font = fontSize + 'px Share Tech Mono, monospace';
+
+      for (let i = 0; i < drops.length; i++) {
+        const text = chars[Math.floor(Math.random() * chars.length)];
+        rainCtx.fillText(text, i * fontSize, drops[i] * fontSize);
+        if (drops[i] * fontSize > rainCanvas.height && Math.random() > 0.975) {
+          drops[i] = 0;
         }
-        requestAnimationFrame(tick);
+        drops[i]++;
       }
+    }
 
-      size();
-      window.addEventListener("resize", size);
-      requestAnimationFrame(tick);
-    })();
+    // Electrical Currents
+    const currCanvas = document.getElementById('currents');
+    const currCtx = currCanvas.getContext('2d');
+
+    function resizeCurr() {
+      currCanvas.width = window.innerWidth;
+      currCanvas.height = window.innerHeight;
+    }
+    resizeCurr();
+
+    function drawBolt(x1, y1, x2, y2, segments = 10) {
+      currCtx.beginPath();
+      currCtx.moveTo(x1, y1);
+      const dx = (x2 - x1) / segments;
+      const dy = (y2 - y1) / segments;
+      for (let i = 1; i < segments; i++) {
+        const ox = (Math.random() - 0.5) * 35;
+        const oy = (Math.random() - 0.5) * 35;
+        currCtx.lineTo(x1 + dx * i + ox, y1 + dy * i + oy);
+      }
+      currCtx.lineTo(x2, y2);
+      currCtx.strokeStyle = `rgba(0, 229, 255, ${0.25 + Math.random() * 0.4})`;
+      currCtx.lineWidth = 1 + Math.random() * 1.8;
+      currCtx.shadowBlur = 14;
+      currCtx.shadowColor = '#00e5ff';
+      currCtx.stroke();
+    }
+
+    function animateCurrents() {
+      currCtx.clearRect(0, 0, currCanvas.width, currCanvas.height);
+      if (Math.random() > 0.68) {
+        const side = Math.random();
+        if (side < 0.5) {
+          drawBolt(0, Math.random() * currCanvas.height, currCanvas.width * 0.7, Math.random() * currCanvas.height);
+        } else {
+          drawBolt(currCanvas.width, Math.random() * currCanvas.height, currCanvas.width * 0.3, Math.random() * currCanvas.height);
+        }
+      }
+    }
+
+    setInterval(drawRain, 55);
+    setInterval(animateCurrents, 130);
+
+    window.addEventListener('resize', () => {
+      resizeRain();
+      resizeCurr();
+      columns = Math.floor(rainCanvas.width / fontSize);
+      drops = Array(columns).fill(1);
+    });
   </script>
 </body>
 </html>
