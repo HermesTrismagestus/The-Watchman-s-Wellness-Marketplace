@@ -303,7 +303,7 @@
       gridTime += 1;
     }
 
-    // Binary Pyramid behind header + All-Seeing Eye
+    // Binary Pyramid behind header + All-Seeing Eye (lowered for visibility)
     const pyrCanvas = document.getElementById('pyramid');
     const pyrCtx = pyrCanvas.getContext('2d');
 
@@ -316,7 +316,7 @@
     function drawPyramid() {
       pyrCtx.clearRect(0, 0, pyrCanvas.width, pyrCanvas.height);
       const centerX = pyrCanvas.width / 2;
-      const baseY = pyrCanvas.height * 0.65;
+      const baseY = pyrCanvas.height * 0.82; // lowered significantly
       const maxRows = 12;
       const charSize = Math.min(16, pyrCanvas.width / 48);
       const rowHeight = charSize * 1.35;
@@ -341,14 +341,14 @@
           pyrCtx.fillStyle = colr;
           pyrCtx.shadowBlur = 8;
           pyrCtx.shadowColor = colr;
-          pyrCtx.globalAlpha = 0.55 + Math.random() * 0.25; // much brighter
+          pyrCtx.globalAlpha = 0.55 + Math.random() * 0.25;
           pyrCtx.fillText(bit, x, y);
         }
       }
       pyrCtx.globalAlpha = 1;
 
       // All-Seeing Eye on top of the pyramid (blended but visible)
-      const eyeY = apexY - charSize * 2.2;
+      const eyeY = apexY - charSize * 2.4;
       const eyeSize = charSize * 2.8;
 
       pyrCtx.save();
@@ -449,7 +449,7 @@
 
     // Animation loops
     setInterval(drawGrid, 30);
-    setInterval(drawPyramid, 220);
+    setInterval(drawPyramid, 180);
     setInterval(drawSacred, 40);
 
     window.addEventListener('resize', () => {
