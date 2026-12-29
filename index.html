@@ -206,7 +206,7 @@
       return colorPalette[Math.floor(Math.random() * colorPalette.length)];
     }
 
-    // 3D Infinite Perspective Grid
+    // 3D Infinite Perspective Grid (faster forward motion)
     const gridCanvas = document.getElementById('grid');
     const gridCtx = gridCanvas.getContext('2d');
 
@@ -223,18 +223,18 @@
       const w = gridCanvas.width;
       const h = gridCanvas.height;
       const vpX = w / 2;
-      const vpY = h * 0.55; // vanishing point slightly below center
+      const vpY = h * 0.55;
 
       gridCtx.strokeStyle = 'rgba(0, 229, 255, 0.28)';
       gridCtx.lineWidth = 1;
       gridCtx.shadowBlur = 3;
       gridCtx.shadowColor = '#00e5ff';
 
-      // Horizontal receding lines (get denser toward vanishing point)
+      // Horizontal receding lines (faster motion for forward feel)
       const numHoriz = 22;
       for (let i = 0; i < numHoriz; i++) {
-        const t = (i / numHoriz) + (gridTime * 0.008) % 1;
-        const y = h - (t * t) * (h - vpY + 40); // perspective spacing
+        const t = (i / numHoriz) + (gridTime * 0.022) % 1; // faster
+        const y = h - (t * t) * (h - vpY + 40);
         if (y < vpY - 20) continue;
 
         const spread = (h - y) * 1.8;
