@@ -38,14 +38,20 @@
       z-index: 10;
     }
 
+    /* Crypto banner with fixed parallax + recommended techniques */
     .crypto-banner {
       width: 100%;
-      max-height: 220px;
-      object-fit: cover;
-      object-position: center;
-      display: block;
+      height: 240px;
+      background-image: url('cryptocontrol.-bg.jpg');
+      background-size: cover;
+      background-position: center 40%;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      background-origin: border-box;
+      background-clip: border-box;
       position: relative;
       z-index: 15;
+      border-bottom: 1px solid rgba(0, 229, 255, 0.25);
     }
 
     .hero {
@@ -167,6 +173,13 @@
       font-size: 0.72rem;
       text-shadow: 0 0 8px rgba(0, 229, 255, 0.4);
     }
+
+    /* Disable fixed attachment on mobile for performance */
+    @media (max-width: 768px) {
+      .crypto-banner {
+        background-attachment: scroll;
+      }
+    }
   </style>
 </head>
 <body>
@@ -174,7 +187,7 @@
   <canvas id="sacred"></canvas>
 
   <div class="page-content">
-    <img class="crypto-banner" src="cryptocontrol.-bg.jpg" alt="Crypto Control">
+    <div class="crypto-banner" role="img" aria-label="Crypto Control"></div>
 
     <section class="hero">
       <canvas id="pyramid"></canvas>
