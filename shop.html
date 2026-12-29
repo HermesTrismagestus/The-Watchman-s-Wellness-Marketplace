@@ -6,7 +6,7 @@
   <title>Shop | The Unveiled Watchman</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Rajdhani:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Rajdhani:wght@400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     :root {
@@ -20,10 +20,35 @@
       background: var(--night);
       color: var(--ink);
       line-height: 1.55;
+      min-height: 100%;
     }
+
+    /* Full-page background canvases */
+    #grid, #sacred {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+    #sacred { z-index: 3; }
+
+    .page-content {
+      position: relative;
+      z-index: 10;
+    }
+
     header {
       text-align: center;
       padding: 3.2rem 1.2rem 1.4rem;
+      position: relative;
+    }
+    #pyramid {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 1;
+      pointer-events: none;
     }
     header h1 {
       font-family: "Orbitron", sans-serif;
@@ -32,6 +57,8 @@
       letter-spacing: 0.22em;
       text-transform: uppercase;
       text-shadow: 0 0 12px rgba(0, 255, 255, 0.5);
+      position: relative;
+      z-index: 5;
     }
     header p {
       margin-top: 0.7rem;
@@ -39,6 +66,8 @@
       text-transform: uppercase;
       font-weight: 600;
       font-size: 1.05rem;
+      position: relative;
+      z-index: 5;
     }
     .back {
       display: inline-block;
@@ -48,6 +77,8 @@
       text-transform: uppercase;
       font-size: 0.8rem;
       font-family: "Orbitron", sans-serif;
+      position: relative;
+      z-index: 5;
     }
     .catalog {
       max-width: 1100px;
@@ -121,74 +152,243 @@
   </style>
 </head>
 <body>
-  <header>
-    <h1>Shop</h1>
-    <p>Books · Supplements · Digital Resources</p>
-    <a class="back" href="index.html">Back to the watch</a>
-  </header>
+  <canvas id="grid"></canvas>
+  <canvas id="sacred"></canvas>
 
-  <section class="catalog">
-    <div class="category">
-      <h2>Supplements</h2>
-      <div class="products">
-        <div class="product">
-          <img src="placeholder.jpg" alt="Supplement">
-          <h3>Pineal Support</h3>
-          <p>Targeted formula for focus and clarity.</p>
-          <p class="price">$34</p>
-          <a href="https://buy.stripe.com/your-link" class="btn">Buy Now</a>
-        </div>
-        <div class="product">
-          <img src="placeholder.jpg" alt="Supplement">
-          <h3>Liver Cleanse</h3>
-          <p>Support for detox and daily wellness.</p>
-          <p class="price">$29</p>
-          <a href="https://buy.stripe.com/your-link" class="btn">Buy Now</a>
+  <div class="page-content">
+    <header>
+      <canvas id="pyramid"></canvas>
+      <h1>Shop</h1>
+      <p>Books · Supplements · Digital Resources</p>
+      <a class="back" href="index.html">Back to the watch</a>
+    </header>
+
+    <section class="catalog">
+      <div class="category">
+        <h2>Supplements</h2>
+        <div class="products">
+          <div class="product">
+            <img src="placeholder.jpg" alt="Supplement">
+            <h3>Pineal Support</h3>
+            <p>Targeted formula for focus and clarity.</p>
+            <p class="price">$34</p>
+            <a href="https://buy.stripe.com/your-link" class="btn">Buy Now</a>
+          </div>
+          <div class="product">
+            <img src="placeholder.jpg" alt="Supplement">
+            <h3>Liver Cleanse</h3>
+            <p>Support for detox and daily wellness.</p>
+            <p class="price">$29</p>
+            <a href="https://buy.stripe.com/your-link" class="btn">Buy Now</a>
+          </div>
         </div>
       </div>
-    </div>
 
-    <div class="category">
-      <h2>Books</h2>
-      <div class="products">
-        <div class="product">
-          <img src="placeholder.jpg" alt="Book">
-          <h3>The Unveiled Path</h3>
-          <p>Biblical study and spiritual insight.</p>
-          <p class="price">$24</p>
-          <a href="https://buy.stripe.com/your-link" class="btn">Buy Now</a>
-        </div>
-        <div class="product">
-          <img src="placeholder.jpg" alt="Book">
-          <h3>Watchman's Testimony</h3>
-          <p>Guided notes for discernment and study.</p>
-          <p class="price">$18</p>
-          <a href="https://buy.stripe.com/your-link" class="btn">Buy Now</a>
+      <div class="category">
+        <h2>Books</h2>
+        <div class="products">
+          <div class="product">
+            <img src="placeholder.jpg" alt="Book">
+            <h3>The Unveiled Path</h3>
+            <p>Biblical study and spiritual insight.</p>
+            <p class="price">$24</p>
+            <a href="https://buy.stripe.com/your-link" class="btn">Buy Now</a>
+          </div>
+          <div class="product">
+            <img src="placeholder.jpg" alt="Book">
+            <h3>Watchman's Testimony</h3>
+            <p>Guided notes for discernment and study.</p>
+            <p class="price">$18</p>
+            <a href="https://buy.stripe.com/your-link" class="btn">Buy Now</a>
+          </div>
         </div>
       </div>
-    </div>
 
-    <div class="category">
-      <h2>Digital Downloads</h2>
-      <div class="products">
-        <div class="product">
-          <img src="placeholder.jpg" alt="PDF">
-          <h3>Prophecy Study Pack</h3>
-          <p>Instant PDF download – Biblical timelines and notes.</p>
-          <p class="price">$12</p>
-          <a href="https://buy.stripe.com/your-link" class="btn">Get Instant Access</a>
-        </div>
-        <div class="product">
-          <img src="placeholder.jpg" alt="PDF">
-          <h3>Daily Watch Guide</h3>
-          <p>PDF workbook for spiritual discipline.</p>
-          <p class="price">$9</p>
-          <a href="https://buy.stripe.com/your-link" class="btn">Get Instant Access</a>
+      <div class="category">
+        <h2>Digital Downloads</h2>
+        <div class="products">
+          <div class="product">
+            <img src="placeholder.jpg" alt="PDF">
+            <h3>Prophecy Study Pack</h3>
+            <p>Instant PDF download – Biblical timelines and notes.</p>
+            <p class="price">$12</p>
+            <a href="https://buy.stripe.com/your-link" class="btn">Get Instant Access</a>
+          </div>
+          <div class="product">
+            <img src="placeholder.jpg" alt="PDF">
+            <h3>Daily Watch Guide</h3>
+            <p>PDF workbook for spiritual discipline.</p>
+            <p class="price">$9</p>
+            <a href="https://buy.stripe.com/your-link" class="btn">Get Instant Access</a>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <footer>The Watchman ©</footer>
+    <footer>The Watchman ©</footer>
+  </div>
+
+  <script>
+    // Color palette for numbers only
+    const colorPalette = [
+      '#00e5ff', '#00e5ff', '#00e5ff', '#00ffff', '#00ffff', '#0088ff',
+      '#00ff88', '#00ffaa', '#39ff14', '#00ff66',
+      '#ffffff', '#e0ffff', '#f0ffff'
+    ];
+
+    function randomColor() {
+      return colorPalette[Math.floor(Math.random() * colorPalette.length)];
+    }
+
+    // Infinite Gridlines (brighter, slowly drifting)
+    const gridCanvas = document.getElementById('grid');
+    const gridCtx = gridCanvas.getContext('2d');
+
+    function resizeGrid() {
+      gridCanvas.width = window.innerWidth;
+      gridCanvas.height = window.innerHeight;
+    }
+    resizeGrid();
+
+    let gridOffset = 0;
+    const gridSize = 40;
+
+    function drawGrid() {
+      gridCtx.clearRect(0, 0, gridCanvas.width, gridCanvas.height);
+      gridCtx.strokeStyle = 'rgba(0, 229, 255, 0.32)';
+      gridCtx.lineWidth = 1.2;
+      gridCtx.shadowBlur = 4;
+      gridCtx.shadowColor = '#00e5ff';
+
+      const offsetX = gridOffset % gridSize;
+      const offsetY = gridOffset % gridSize;
+
+      for (let x = -gridSize + offsetX; x < gridCanvas.width + gridSize; x += gridSize) {
+        gridCtx.beginPath();
+        gridCtx.moveTo(x, 0);
+        gridCtx.lineTo(x, gridCanvas.height);
+        gridCtx.stroke();
+      }
+      for (let y = -gridSize + offsetY; y < gridCanvas.height + gridSize; y += gridSize) {
+        gridCtx.beginPath();
+        gridCtx.moveTo(0, y);
+        gridCtx.lineTo(gridCanvas.width, y);
+        gridCtx.stroke();
+      }
+
+      gridOffset += 0.15;
+    }
+
+    // Binary Pyramid behind header
+    const pyrCanvas = document.getElementById('pyramid');
+    const pyrCtx = pyrCanvas.getContext('2d');
+
+    function resizePyr() {
+      pyrCanvas.width = pyrCanvas.offsetWidth;
+      pyrCanvas.height = pyrCanvas.offsetHeight;
+    }
+    resizePyr();
+
+    function drawPyramid() {
+      pyrCtx.clearRect(0, 0, pyrCanvas.width, pyrCanvas.height);
+      const centerX = pyrCanvas.width / 2;
+      const baseY = pyrCanvas.height * 0.65;
+      const maxRows = 12;
+      const charSize = Math.min(16, pyrCanvas.width / 48);
+
+      pyrCtx.font = `${charSize}px Share Tech Mono, monospace`;
+      pyrCtx.textAlign = 'center';
+      pyrCtx.textBaseline = 'middle';
+
+      for (let row = 0; row < maxRows; row++) {
+        const count = row + 1;
+        const y = baseY - (maxRows - row) * (charSize * 1.35);
+        const spacing = charSize * 1.15;
+        const startX = centerX - ((count - 1) * spacing) / 2;
+
+        for (let col = 0; col < count; col++) {
+          const x = startX + col * spacing;
+          const bit = Math.random() > 0.5 ? '1' : '0';
+          const colr = randomColor();
+          pyrCtx.fillStyle = colr;
+          pyrCtx.shadowBlur = 4;
+          pyrCtx.shadowColor = colr;
+          pyrCtx.globalAlpha = 0.18 + Math.random() * 0.12;
+          pyrCtx.fillText(bit, x, y);
+        }
+      }
+      pyrCtx.globalAlpha = 1;
+    }
+
+    // Floating Sacred Geometry Numbers
+    const sacredCanvas = document.getElementById('sacred');
+    const sacredCtx = sacredCanvas.getContext('2d');
+
+    function resizeSacred() {
+      sacredCanvas.width = window.innerWidth;
+      sacredCanvas.height = window.innerHeight;
+    }
+    resizeSacred();
+
+    const sacredNums = [
+      '1','1','2','3','5','8','13','21','34','55','89','144',
+      '3','6','9','12','24','36','72','108','144','216','432',
+      '7','11','13','22','33','40','49','77','111','222','333'
+    ];
+
+    const particles = [];
+    for (let i = 0; i < 48; i++) {
+      particles.push({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        vx: (Math.random() - 0.5) * 0.22,
+        vy: (Math.random() - 0.5) * 0.22,
+        num: sacredNums[Math.floor(Math.random() * sacredNums.length)],
+        size: 12 + Math.random() * 16,
+        opacity: 0.12 + Math.random() * 0.22,
+        rot: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - 0.5) * 0.005,
+        color: randomColor()
+      });
+    }
+
+    function drawSacred() {
+      sacredCtx.clearRect(0, 0, sacredCanvas.width, sacredCanvas.height);
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.rotSpeed;
+
+        if (p.x < -60) p.x = sacredCanvas.width + 60;
+        if (p.x > sacredCanvas.width + 60) p.x = -60;
+        if (p.y < -60) p.y = sacredCanvas.height + 60;
+        if (p.y > sacredCanvas.height + 60) p.y = -60;
+
+        sacredCtx.save();
+        sacredCtx.translate(p.x, p.y);
+        sacredCtx.rotate(p.rot);
+        sacredCtx.font = `${p.size}px Orbitron, Share Tech Mono, monospace`;
+        sacredCtx.fillStyle = p.color;
+        sacredCtx.globalAlpha = p.opacity;
+        sacredCtx.shadowBlur = 6;
+        sacredCtx.shadowColor = p.color;
+        sacredCtx.textAlign = 'center';
+        sacredCtx.textBaseline = 'middle';
+        sacredCtx.fillText(p.num, 0, 0);
+        sacredCtx.restore();
+      });
+    }
+
+    // Animation loops
+    setInterval(drawGrid, 30);
+    setInterval(drawPyramid, 220);
+    setInterval(drawSacred, 40);
+
+    window.addEventListener('resize', () => {
+      resizeGrid();
+      resizePyr();
+      resizeSacred();
+    });
+  </script>
 </body>
 </html>
