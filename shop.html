@@ -257,7 +257,7 @@
       const w = gridCanvas.width;
       const h = gridCanvas.height;
       const vpX = w / 2;
-      const vpY = h * 0.08; // raised near the top of the page
+      const vpY = h * 0.08;
 
       gridCtx.strokeStyle = 'rgba(0, 229, 255, 0.28)';
       gridCtx.lineWidth = 1;
@@ -266,7 +266,7 @@
 
       const numHoriz = 28;
       for (let i = 0; i < numHoriz; i++) {
-        const t = (i / numHoriz) + (gridTime * 0.0035) % 1; // slow
+        const t = (i / numHoriz) + (gridTime * 0.0035) % 1;
         const y = h - (t * t) * (h - vpY + 80);
         if (y < vpY - 10) continue;
 
@@ -330,7 +330,7 @@
       pyrCtx.globalAlpha = 1;
     }
 
-    // Floating Sacred Geometry Numbers
+    // Floating Sacred Geometry Numbers (a little faster)
     const sacredCanvas = document.getElementById('sacred');
     const sacredCtx = sacredCanvas.getContext('2d');
 
@@ -351,13 +351,13 @@
       particles.push({
         x: Math.random() * window.innerWidth,
         y: Math.random() * window.innerHeight,
-        vx: (Math.random() - 0.5) * 0.22,
-        vy: (Math.random() - 0.5) * 0.22,
+        vx: (Math.random() - 0.5) * 0.42,
+        vy: (Math.random() - 0.5) * 0.42,
         num: sacredNums[Math.floor(Math.random() * sacredNums.length)],
         size: 12 + Math.random() * 16,
         opacity: 0.12 + Math.random() * 0.22,
         rot: Math.random() * Math.PI * 2,
-        rotSpeed: (Math.random() - 0.5) * 0.005,
+        rotSpeed: (Math.random() - 0.5) * 0.008,
         color: randomColor()
       });
     }
