@@ -24,7 +24,7 @@
     }
 
     /* Full-page background canvases */
-    #grid, #sacred {
+    #grid, #sacred, #pyramid {
       position: fixed;
       top: 0; left: 0;
       width: 100%; height: 100%;
@@ -32,6 +32,7 @@
       pointer-events: none;
     }
     #sacred { z-index: 20; }
+    #pyramid { z-index: 2; }
 
     .page-content {
       position: relative;
@@ -62,14 +63,6 @@
       text-align: center;
       padding: 1.5rem 1.4rem 3rem;
       position: relative;
-    }
-
-    #pyramid {
-      position: absolute;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      z-index: 1;
-      pointer-events: none;
     }
 
     .hero-content { 
@@ -188,13 +181,13 @@
 </head>
 <body>
   <canvas id="grid"></canvas>
+  <canvas id="pyramid"></canvas>
   <canvas id="sacred"></canvas>
 
   <div class="page-content">
     <div class="crypto-banner" role="img" aria-label="Crypto Control"></div>
 
     <section class="hero">
-      <canvas id="pyramid"></canvas>
       <div class="hero-content">
         <h1>The Watchman's Wellness Marketplace<br>Co.</h1>
         <p class="subtitle">Watching · Discerning · Enlightening<br>with a repertoire of ancient and updated knowledge and resources to ensure we navigate today's algorithmic asymmetry safely.</p>
@@ -286,13 +279,13 @@
       gridTime += 1;
     }
 
-    // Binary Pyramid behind header (brighter + animated + All-Seeing Eye)
+    // Binary Pyramid at the vanishing point of the digital grid + All-Seeing Eye
     const pyrCanvas = document.getElementById('pyramid');
     const pyrCtx = pyrCanvas.getContext('2d');
 
     function resizePyr() {
-      pyrCanvas.width = pyrCanvas.offsetWidth;
-      pyrCanvas.height = pyrCanvas.offsetHeight;
+      pyrCanvas.width = window.innerWidth;
+      pyrCanvas.height = window.innerHeight;
     }
     resizePyr();
 
@@ -300,11 +293,16 @@
 
     function drawPyramid() {
       pyrCtx.clearRect(0, 0, pyrCanvas.width, pyrCanvas.height);
-      const centerX = pyrCanvas.width / 2;
-      const baseY = pyrCanvas.height * 0.72;
+      const w = pyrCanvas.width;
+      const h = pyrCanvas.height;
+      const centerX = w / 2;
+      // Align apex near the grid vanishing point (h * 0.55)
+      const vpY = h * 0.55;
       const maxRows = 14;
-      const charSize = Math.min(18, pyrCanvas.width / 42);
-      const rowHeight = charSize * 1.35;
+      const charSize = Math.min(16, w / 48);
+      const rowHeight = charSize * 1.28;
+      // Base sits below the vanishing point so the pyramid points toward the end of the road
+      const baseY = vpY + (maxRows * rowHeight * 0.55);
 
       pyrCtx.font = `${charSize}px Share Tech Mono, monospace`;
       pyrCtx.textAlign = 'center';
@@ -316,59 +314,59 @@
         const count = row + 1;
         const y = baseY - (maxRows - row) * rowHeight;
         if (row === 0) apexY = y;
-        const spacing = charSize * 1.15;
+        const spacing = charSize * 1.12;
         const startX = centerX - ((count - 1) * spacing) / 2;
 
         for (let col = 0; col < count; col++) {
-          const x = startX + col * spacing + Math.sin(pyramidTime * 0.05 + row + col) * 0.6; // subtle movement
+          const x = startX + col * spacing + Math.sin(pyramidTime * 0.05 + row + col) * 0.5;
           const bit = Math.random() > 0.5 ? '1' : '0';
           const colr = randomColor();
           pyrCtx.fillStyle = colr;
           pyrCtx.shadowBlur = 7;
           pyrCtx.shadowColor = colr;
-          pyrCtx.globalAlpha = 0.50 + Math.random() * 0.30; // brighter
+          pyrCtx.globalAlpha = 0.48 + Math.random() * 0.28;
           pyrCtx.fillText(bit, x, y);
         }
       }
       pyrCtx.globalAlpha = 1;
       pyramidTime += 1;
 
-      // All-Seeing Eye on top of the pyramid
-      const eyeY = apexY - charSize * 2.3;
-      const eyeSize = charSize * 2.6;
+      // All-Seeing Eye sitting right at the vanishing point / end of the digital road
+      const eyeY = apexY - charSize * 1.8;
+      const eyeSize = charSize * 2.4;
 
       pyrCtx.save();
-      pyrCtx.globalAlpha = 0.62;
-      pyrCtx.shadowBlur = 14;
+      pyrCtx.globalAlpha = 0.60;
+      pyrCtx.shadowBlur = 16;
       pyrCtx.shadowColor = '#00ffff';
       pyrCtx.strokeStyle = '#00ffff';
-      pyrCtx.fillStyle = 'rgba(0, 255, 255, 0.12)';
-      pyrCtx.lineWidth = 1.5;
+      pyrCtx.fillStyle = 'rgba(0, 255, 255, 0.10)';
+      pyrCtx.lineWidth = 1.4;
 
       // Outer eye shape (almond)
       pyrCtx.beginPath();
-      pyrCtx.ellipse(centerX, eyeY, eyeSize * 0.85, eyeSize * 0.42, 0, 0, Math.PI * 2);
+      pyrCtx.ellipse(centerX, eyeY, eyeSize * 0.85, eyeSize * 0.40, 0, 0, Math.PI * 2);
       pyrCtx.stroke();
       pyrCtx.fill();
 
       // Iris / pupil
       pyrCtx.beginPath();
-      pyrCtx.arc(centerX, eyeY, eyeSize * 0.22, 0, Math.PI * 2);
+      pyrCtx.arc(centerX, eyeY, eyeSize * 0.20, 0, Math.PI * 2);
       pyrCtx.fillStyle = '#00ffff';
-      pyrCtx.globalAlpha = 0.82;
+      pyrCtx.globalAlpha = 0.80;
       pyrCtx.fill();
 
       // Inner pupil
       pyrCtx.beginPath();
-      pyrCtx.arc(centerX, eyeY, eyeSize * 0.1, 0, Math.PI * 2);
+      pyrCtx.arc(centerX, eyeY, eyeSize * 0.09, 0, Math.PI * 2);
       pyrCtx.fillStyle = '#000000';
       pyrCtx.fill();
 
       // Subtle highlight
       pyrCtx.beginPath();
-      pyrCtx.arc(centerX - eyeSize * 0.06, eyeY - eyeSize * 0.05, eyeSize * 0.04, 0, Math.PI * 2);
+      pyrCtx.arc(centerX - eyeSize * 0.05, eyeY - eyeSize * 0.04, eyeSize * 0.035, 0, Math.PI * 2);
       pyrCtx.fillStyle = '#ffffff';
-      pyrCtx.globalAlpha = 0.55;
+      pyrCtx.globalAlpha = 0.50;
       pyrCtx.fill();
 
       pyrCtx.restore();
@@ -435,7 +433,7 @@
 
     // Animation loops
     setInterval(drawGrid, 30);
-    setInterval(drawPyramid, 140); // faster for more movement
+    setInterval(drawPyramid, 140);
     setInterval(drawSacred, 40);
 
     window.addEventListener('resize', () => {
