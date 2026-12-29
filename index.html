@@ -197,6 +197,17 @@
   </div>
 
   <script>
+    // Color palette: mostly electric blue, then green, then glowing white
+    const colorPalette = [
+      '#00e5ff', '#00e5ff', '#00e5ff', '#00ffff', '#00ffff', '#0088ff', // mostly blue
+      '#00ff88', '#00ffaa', '#39ff14', '#00ff66', // then green
+      '#ffffff', '#e0ffff', '#f0ffff' // then white
+    ];
+
+    function randomColor() {
+      return colorPalette[Math.floor(Math.random() * colorPalette.length)];
+    }
+
     // Binary Rain
     const rainCanvas = document.getElementById('rain');
     const rainCtx = rainCanvas.getContext('2d');
@@ -215,11 +226,13 @@
     function drawRain() {
       rainCtx.fillStyle = 'rgba(0, 0, 0, 0.06)';
       rainCtx.fillRect(0, 0, rainCanvas.width, rainCanvas.height);
-      rainCtx.fillStyle = '#00e5ff';
       rainCtx.font = fontSize + 'px Share Tech Mono, monospace';
 
       for (let i = 0; i < drops.length; i++) {
         const text = chars[Math.floor(Math.random() * chars.length)];
+        rainCtx.fillStyle = randomColor();
+        rainCtx.shadowBlur = 8;
+        rainCtx.shadowColor = rainCtx.fillStyle;
         rainCtx.fillText(text, i * fontSize, drops[i] * fontSize);
         if (drops[i] * fontSize > rainCanvas.height && Math.random() > 0.975) {
           drops[i] = 0;
@@ -249,11 +262,14 @@
         currCtx.lineTo(x1 + dx * i + ox, y1 + dy * i + oy);
       }
       currCtx.lineTo(x2, y2);
-      currCtx.strokeStyle = `rgba(0, 229, 255, ${0.25 + Math.random() * 0.4})`;
+      const col = randomColor();
+      currCtx.strokeStyle = col;
       currCtx.lineWidth = 1 + Math.random() * 1.8;
       currCtx.shadowBlur = 14;
-      currCtx.shadowColor = '#00e5ff';
+      currCtx.shadowColor = col;
+      currCtx.globalAlpha = 0.35 + Math.random() * 0.4;
       currCtx.stroke();
+      currCtx.globalAlpha = 1;
     }
 
     function animateCurrents() {
@@ -288,9 +304,6 @@
       pyrCtx.font = `${charSize}px Share Tech Mono, monospace`;
       pyrCtx.textAlign = 'center';
       pyrCtx.textBaseline = 'middle';
-      pyrCtx.fillStyle = 'rgba(0, 229, 255, 0.28)';
-      pyrCtx.shadowBlur = 8;
-      pyrCtx.shadowColor = '#00e5ff';
 
       for (let row = 0; row < maxRows; row++) {
         const count = row + 1;
@@ -301,9 +314,15 @@
         for (let col = 0; col < count; col++) {
           const x = startX + col * spacing;
           const bit = Math.random() > 0.5 ? '1' : '0';
+          const colr = randomColor();
+          pyrCtx.fillStyle = colr;
+          pyrCtx.shadowBlur = 8;
+          pyrCtx.shadowColor = colr;
+          pyrCtx.globalAlpha = 0.22 + Math.random() * 0.18;
           pyrCtx.fillText(bit, x, y);
         }
       }
+      pyrCtx.globalAlpha = 1;
     }
 
     // Floating Sacred Geometry Numbers
@@ -333,7 +352,8 @@
         size: 14 + Math.random() * 18,
         opacity: 0.15 + Math.random() * 0.35,
         rot: Math.random() * Math.PI * 2,
-        rotSpeed: (Math.random() - 0.5) * 0.008
+        rotSpeed: (Math.random() - 0.5) * 0.008,
+        color: randomColor()
       });
     }
 
@@ -353,9 +373,10 @@
         sacredCtx.translate(p.x, p.y);
         sacredCtx.rotate(p.rot);
         sacredCtx.font = `${p.size}px Orbitron, Share Tech Mono, monospace`;
-        sacredCtx.fillStyle = `rgba(0, 229, 255, ${p.opacity})`;
+        sacredCtx.fillStyle = p.color;
+        sacredCtx.globalAlpha = p.opacity;
         sacredCtx.shadowBlur = 12;
-        sacredCtx.shadowColor = '#00e5ff';
+        sacredCtx.shadowColor = p.color;
         sacredCtx.textAlign = 'center';
         sacredCtx.textBaseline = 'middle';
         sacredCtx.fillText(p.num, 0, 0);
