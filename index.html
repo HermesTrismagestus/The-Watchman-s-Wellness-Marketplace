@@ -206,7 +206,7 @@
       return colorPalette[Math.floor(Math.random() * colorPalette.length)];
     }
 
-    // 3D Infinite Perspective Grid (faster forward motion)
+    // 3D Infinite Perspective Grid (slow motion)
     const gridCanvas = document.getElementById('grid');
     const gridCtx = gridCanvas.getContext('2d');
 
@@ -230,10 +230,10 @@
       gridCtx.shadowBlur = 3;
       gridCtx.shadowColor = '#00e5ff';
 
-      // Horizontal receding lines (faster motion for forward feel)
+      // Horizontal receding lines (very slow motion)
       const numHoriz = 22;
       for (let i = 0; i < numHoriz; i++) {
-        const t = (i / numHoriz) + (gridTime * 0.022) % 1; // faster
+        const t = (i / numHoriz) + (gridTime * 0.0035) % 1; // much slower
         const y = h - (t * t) * (h - vpY + 40);
         if (y < vpY - 20) continue;
 
