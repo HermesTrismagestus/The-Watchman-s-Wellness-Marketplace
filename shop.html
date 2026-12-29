@@ -240,7 +240,7 @@
       return colorPalette[Math.floor(Math.random() * colorPalette.length)];
     }
 
-    // 3D Infinite Perspective Grid (vanishing point higher for more visibility)
+    // 3D Infinite Perspective Grid (lines raised to top of page, slow motion)
     const gridCanvas = document.getElementById('grid');
     const gridCtx = gridCanvas.getContext('2d');
 
@@ -257,29 +257,29 @@
       const w = gridCanvas.width;
       const h = gridCanvas.height;
       const vpX = w / 2;
-      const vpY = h * 0.32; // raised higher so grid covers more of the page
+      const vpY = h * 0.08; // raised near the top of the page
 
       gridCtx.strokeStyle = 'rgba(0, 229, 255, 0.28)';
       gridCtx.lineWidth = 1;
       gridCtx.shadowBlur = 3;
       gridCtx.shadowColor = '#00e5ff';
 
-      const numHoriz = 26;
+      const numHoriz = 28;
       for (let i = 0; i < numHoriz; i++) {
-        const t = (i / numHoriz) + (gridTime * 0.008) % 1;
-        const y = h - (t * t) * (h - vpY + 60);
-        if (y < vpY - 30) continue;
+        const t = (i / numHoriz) + (gridTime * 0.0035) % 1; // slow
+        const y = h - (t * t) * (h - vpY + 80);
+        if (y < vpY - 10) continue;
 
-        const spread = (h - y) * 2.1;
+        const spread = (h - y) * 2.4;
         gridCtx.beginPath();
         gridCtx.moveTo(vpX - spread, y);
         gridCtx.lineTo(vpX + spread, y);
         gridCtx.stroke();
       }
 
-      const numVert = 20;
+      const numVert = 22;
       for (let i = -numVert / 2; i <= numVert / 2; i++) {
-        const offset = (i / (numVert / 2)) * w * 0.95;
+        const offset = (i / (numVert / 2)) * w * 1.05;
         gridCtx.beginPath();
         gridCtx.moveTo(vpX + offset, h);
         gridCtx.lineTo(vpX, vpY);
