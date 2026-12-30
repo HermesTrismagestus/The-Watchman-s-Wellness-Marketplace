@@ -40,18 +40,14 @@
       z-index: 10;
     }
 
-    /* Crypto banner – locked aspect ratio so the crop and appearance stay identical on every device/browser */
+    /* Crypto banner - simple fixed height matching the mobile look that worked */
     .crypto-banner {
       width: 100%;
-      aspect-ratio: 2 / 1;
-      height: auto;
-      max-height: 200px;
+      height: 200px;
       background-image: url('cryptocontrol.-bg.jpg);
       background-size: cover;
       background-position: center 35%;
       background-repeat: no-repeat;
-      background-origin: border-box;
-      background-clip: border-box;
       position: relative;
       z-index: 12;
       border-bottom: 1px solid rgba(0, 229, 255, 0.25);
@@ -236,7 +232,7 @@
         r: Math.random() * 1.2 + 0.3,
         a: Math.random() * 0.6 + 0.2,
         twinkle: Math.random() * 0.02
-      });
+      ]);
     }
 
     function drawStars() {
@@ -253,7 +249,7 @@
 
     // Color palette for numbers only
     const colorPalette = [
-      '#00e5ff', '#00e5ff', '#00e5ff', '#00ffff', '#00ffff', '#0088ff',
+      '#00e5ff', '#00e5ff', '#00e5ff', '#00ffff', '#00ffff', '#0088ff",
       '#00ff88', '#00ffaa', '#39ff14', '#00ff66",
       '#ffffff', '#e0ffff', '#f0ffff'
     ];
@@ -334,7 +330,6 @@
       const rowHeight = charSize * 1.2;
 
       // Target eye so it sits in the gap under the banner and above the title
-      // Banner is now aspect-ratio based (2:1), so approximate under a typical mobile height
       const targetEyeY = 180;
       const baseY = targetEyeY + charSize * 2.2 + (maxRows * rowHeight);
 
@@ -431,7 +426,7 @@
         rot: Math.random() * Math.PI * 2,
         rotSpeed: (Math.random() - 0.5) * 0.008,
         color: randomColor()
-      });
+      ]);
     }
 
     function drawSacred() {
