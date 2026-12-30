@@ -40,10 +40,11 @@
       z-index: 10;
     }
 
-    /* Crypto banner – mobile-preferred sizing, consistent on all devices */
+    /* Crypto banner – locked aspect ratio so the crop and appearance stay identical on every device/browser */
     .crypto-banner {
       width: 100%;
-      height: 200px;
+      aspect-ratio: 2 / 1;
+      height: auto;
       background-image: url('cryptocontrol.-bg.jpg');
       background-size: cover;
       background-position: center 35%;
@@ -329,7 +330,8 @@
       const charSize = Math.min(20, w / 42);
       const rowHeight = charSize * 1.2;
 
-      // Target eye so it sits in the gap under the 200px banner and above the title
+      // Target eye so it sits in the gap under the banner and above the title
+      // Banner is now aspect-ratio based (2:1), so approximate under a typical mobile height
       const targetEyeY = 180;
       const baseY = targetEyeY + charSize * 2.2 + (maxRows * rowHeight);
 
