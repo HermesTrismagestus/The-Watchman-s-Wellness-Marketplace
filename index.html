@@ -209,6 +209,8 @@
         <a href="mailto:The_Broken_Chain@tutamail.com">The_Broken_Chain@tutamail.com</a>
         <br>
         <a href="https://www.facebook.com/TheWatchman88/">Or D.M. Us On Facebook</a>
+        <br>
+        <a href="https://x.com/TheWatchmanCO">Follow on X</a>
       </p>
     </section>
 
@@ -228,7 +230,7 @@
 
     const stars = [];
     for (let i = 0; i < 280; i++) {
-      stars.push({
+      stars.push([
         x: Math.random() * window.innerWidth,
         y: Math.random() * window.innerHeight,
         r: Math.random() * 1.2 + 0.3,
@@ -252,7 +254,7 @@
     // Color palette for numbers only
     const colorPalette = [
       '#00e5ff', '#00e5ff', '#00e5ff', '#00ffff', '#00ffff', '#0088ff',
-      '#00ff88', '#00ffaa', '#39ff14', '#00ff66',
+      '#00ff88', '#00ffaa', '#39ff14', '#00ff66",
       '#ffffff', '#e0ffff', '#f0ffff'
     ];
 
@@ -418,7 +420,7 @@
 
     const particles = [];
     for (let i = 0; i < 48; i++) {
-      particles.push({
+      particles.push([
         x: Math.random() * window.innerWidth,
         y: Math.random() * window.innerHeight,
         vx: (Math.random() - 0.5) * 0.42,
