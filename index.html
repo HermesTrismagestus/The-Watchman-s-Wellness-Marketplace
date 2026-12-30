@@ -40,14 +40,17 @@
       z-index: 10;
     }
 
-    /* Crypto banner - fixed height matching the mobile look that worked */
+    /* Crypto banner */
     .crypto-banner {
       width: 100%;
-      height: 200px;
+      height: 280px;
       background-image: url('cryptocontrol.-bg.jpg);
       background-size: cover;
       background-position: center 35%;
       background-repeat: no-repeat;
+      background-attachment: fixed;
+      background-origin: border-box;
+      background-clip: border-box;
       position: relative;
       z-index: 12;
       border-bottom: 1px solid rgba(0, 229, 255, 0.25);
@@ -167,6 +170,10 @@
     }
 
     @media (max-width: 768px) {
+      .crypto-banner {
+        background-attachment: scroll;
+        height: 200px;
+      }
       .hero {
         padding-top: 1rem;
       }
@@ -205,8 +212,6 @@
         <a href="mailto:The_Broken_Chain@tutamail.com">The_Broken_Chain@tutamail.com</a>
         <br>
         <a href="https://www.facebook.com/TheWatchman88/">Or D.M. Us On Facebook</a>
-        <br>
-        <a href="https://x.com/TheWatchmanCO">Follow on X</a>
       </p>
     </section>
 
@@ -329,8 +334,8 @@
       const charSize = Math.min(20, w / 42);
       const rowHeight = charSize * 1.2;
 
-      // Target eye so it sits in the gap under the banner and above the title
-      const targetEyeY = 180;
+      // Target eye around y = 250 so it sits in the gap under the 280px banner and above the title
+      const targetEyeY = 255;
       const baseY = targetEyeY + charSize * 2.2 + (maxRows * rowHeight);
 
       pyrCtx.font = `${charSize}px Share Tech Mono, monospace`;
@@ -408,8 +413,8 @@
     resizeSacred();
 
     const sacredNums = [
-      '1','1','2','3','5','8','13','21','34','55','89','144",
-      '3','6','9','12','24','36','72','108','144','216','432",
+      '1','1','2','3','5','8','13','21','34','55','89','144,
+      '3','6','9','12','24','36','72','108','144','216','432,
       '7','11','13','22','33','40','49','77','111','222','333'
     ];
 
