@@ -24,15 +24,16 @@
     }
 
     /* Full-page background canvases */
-    #grid, #sacred, #pyramid {
+    #stars, #grid, #sacred, #pyramid {
       position: fixed;
       top: 0; left: 0;
       width: 100%; height: 100%;
-      z-index: 1;
+      z-index: 0;
       pointer-events: none;
     }
-    #sacred { z-index: 20; }
+    #grid { z-index: 1; }
     #pyramid { z-index: 2; }
+    #sacred { z-index: 20; }
 
     .page-content {
       position: relative;
@@ -180,6 +181,7 @@
   </style>
 </head>
 <body>
+  <canvas id="stars"></canvas>
   <canvas id="grid"></canvas>
   <canvas id="pyramid"></canvas>
   <canvas id="sacred"></canvas>
@@ -217,6 +219,39 @@
   </div>
 
   <script>
+    // Tiny stars background
+    const starsCanvas = document.getElementById('stars');
+    const starsCtx = starsCanvas.getContext('2d');
+
+    function resizeStars() {
+      starsCanvas.width = window.innerWidth;
+      starsCanvas.height = window.innerHeight;
+    }
+    resizeStars();
+
+    const stars = [];
+    for (let i = 0; i < 280; i++) {
+      stars.push({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        r: Math.random() * 1.2 + 0.3,
+        a: Math.random() * 0.6 + 0.2,
+        twinkle: Math.random() * 0.02
+      });
+    }
+
+    function drawStars() {
+      starsCtx.clearRect(0, 0, starsCanvas.width, starsCanvas.height);
+      stars.forEach(s => {
+        s.a += Math.sin(Date.now() * s.twinkle) * 0.015;
+        s.a = Math.max(0.15, Math.min(0.85, s.a));
+        starsCtx.beginPath();
+        starsCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        starsCtx.fillStyle = `rgba(255, 255, 255, ${s.a})`;
+        starsCtx.fill();
+      });
+    }
+
     // Color palette for numbers only
     const colorPalette = [
       '#00e5ff', '#00e5ff', '#00e5ff', '#00ffff', '#00ffff', '#0088ff',
@@ -426,11 +461,13 @@
       });
     }
 
+    setInterval(drawStars, 50);
     setInterval(drawGrid, 30);
     setInterval(drawPyramid, 140);
     setInterval(drawSacred, 40);
 
     window.addEventListener('resize', () => {
+      resizeStars();
       resizeGrid();
       resizePyr();
       resizeSacred();
