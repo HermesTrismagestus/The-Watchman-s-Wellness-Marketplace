@@ -164,7 +164,7 @@
     <footer>The Watchman ©</footer>
   </div>
   <script>
-    const starsCanvas = document.getElementById('stars);
+    const starsCanvas = document.getElementById("stars");
     const starsCtx = starsCanvas.getContext('2d);
     function resizeStars() { starsCanvas.width = window.innerWidth; starsCanvas.height = window.innerHeight; }
     resizeStars();
@@ -185,7 +185,7 @@
     }
     const colorPalette = ["#00e5ff", "#00e5ff", "#00e5ff", "#00ffff", "#00ffff", "#0088ff", "#00ff88", "#00ffaa", "#39ff14", "#00ff66", "#ffffff", "#e0ffff", "#f0ffff"];
     function randomColor() { return colorPalette[Math.floor(Math.random() * colorPalette.length)]; }
-    const gridCanvas = document.getElementById('grid);
+    const gridCanvas = document.getElementById("grid");
     const gridCtx = gridCanvas.getContext('2d);
     function resizeGrid() { gridCanvas.width = window.innerWidth; gridCanvas.height = window.innerHeight; }
     resizeGrid();
@@ -209,7 +209,7 @@
       }
       gridTime += 1;
     }
-    const pyrCanvas = document.getElementById('pyramid);
+    const pyrCanvas = document.getElementById("pyramid");
     const pyrCtx = pyrCanvas.getContext('2d);
     function resizePyr() { pyrCanvas.width = window.innerWidth; pyrCanvas.height = window.innerHeight; }
     resizePyr();
@@ -243,7 +243,7 @@
       pyrCtx.beginPath(); pyrCtx.arc(centerX - eyeSize * 0.06, eyeY - eyeSize * 0.05, eyeSize * 0.04, 0, Math.PI * 2); pyrCtx.fillStyle = '#ffffff'; pyrCtx.globalAlpha = 0.7; pyrCtx.fill();
       pyrCtx.restore();
     }
-    const sacredCanvas = document.getElementById('sacred);
+    const sacredCanvas = document.getElementById("sacred");
     const sacredCtx = sacredCanvas.getContext('2d);
     function resizeSacred() { sacredCanvas.width = window.innerWidth; sacredCanvas.height = window.innerHeight; }
     resizeSacred();
