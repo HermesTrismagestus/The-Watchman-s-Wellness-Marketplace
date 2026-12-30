@@ -40,15 +40,14 @@
       z-index: 10;
     }
 
-    /* Crypto banner */
+    /* Crypto banner – mobile-preferred sizing, consistent on all devices */
     .crypto-banner {
       width: 100%;
-      height: 280px;
+      height: 200px;
       background-image: url('cryptocontrol.-bg.jpg');
       background-size: cover;
       background-position: center 35%;
       background-repeat: no-repeat;
-      background-attachment: fixed;
       background-origin: border-box;
       background-clip: border-box;
       position: relative;
@@ -170,10 +169,6 @@
     }
 
     @media (max-width: 768px) {
-      .crypto-banner {
-        background-attachment: scroll;
-        height: 200px;
-      }
       .hero {
         padding-top: 1rem;
       }
@@ -334,8 +329,8 @@
       const charSize = Math.min(20, w / 42);
       const rowHeight = charSize * 1.2;
 
-      // Target eye around y = 250 so it sits in the gap under the 280px banner and above the title
-      const targetEyeY = 255;
+      // Target eye so it sits in the gap under the 200px banner and above the title
+      const targetEyeY = 180;
       const baseY = targetEyeY + charSize * 2.2 + (maxRows * rowHeight);
 
       pyrCtx.font = `${charSize}px Share Tech Mono, monospace`;
