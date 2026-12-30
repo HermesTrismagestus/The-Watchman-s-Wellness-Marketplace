@@ -22,8 +22,6 @@
       line-height: 1.55;
       min-height: 100%;
     }
-
-    /* Full-page background canvases */
     #stars, #grid, #sacred, #pyramid {
       position: fixed;
       top: 0; left: 0;
@@ -34,13 +32,7 @@
     #grid { z-index: 1; }
     #pyramid { z-index: 2; }
     #sacred { z-index: 20; }
-
-    .page-content {
-      position: relative;
-      z-index: 10;
-    }
-
-    /* Crypto banner */
+    .page-content { position: relative; z-index: 10; }
     .crypto-banner {
       width: 100%;
       height: 280px;
@@ -55,7 +47,6 @@
       z-index: 12;
       border-bottom: 1px solid rgba(0, 229, 255, 0.25);
     }
-
     .hero {
       min-height: auto;
       display: flex;
@@ -65,14 +56,7 @@
       padding: 1.5rem 1.4rem 3rem;
       position: relative;
     }
-
-    .hero-content { 
-      max-width: 920px; 
-      position: relative;
-      z-index: 5;
-      margin-top: 0;
-    }
-
+    .hero-content { max-width: 920px; position: relative; z-index: 5; margin-top: 0; }
     h1 {
       font-family: "Orbitron", sans-serif;
       font-size: clamp(1.7rem, 5.4vw, 3.4rem);
@@ -84,7 +68,6 @@
       text-shadow: 0 0 15px var(--glow), 0 0 40px #0088ff, 0 2px 16px #000;
       margin-top: 0;
     }
-
     .subtitle {
       margin: 1rem auto 1.6rem;
       max-width: 38rem;
@@ -94,7 +77,6 @@
       color: var(--ink);
       text-shadow: 0 0 10px rgba(0, 229, 255, 0.5), 0 2px 12px #000;
     }
-
     .btn {
       display: inline-block;
       padding: 0.9rem 2.2rem;
@@ -110,13 +92,7 @@
       transition: all 0.2s;
     }
     .btn:hover { background: var(--ink); color: #000; box-shadow: 0 0 30px var(--ink); }
-
-    .section {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 2rem 1.4rem 2.5rem;
-    }
-
+    .section { max-width: 760px; margin: 0 auto; padding: 2rem 1.4rem 2.5rem; }
     .section h2 {
       font-family: "Orbitron", sans-serif;
       font-size: clamp(1.2rem, 3vw, 1.7rem);
@@ -127,19 +103,8 @@
       margin-bottom: 1rem;
       text-shadow: 0 0 12px rgba(0, 229, 255, 0.5);
     }
-
-    .bio {
-      text-align: center;
-      font-size: 1.2rem;
-      margin-bottom: 1.6rem;
-      text-shadow: 0 0 8px rgba(0, 229, 255, 0.3);
-    }
-
-    .offerings {
-      list-style: none;
-      max-width: 28rem;
-      margin: 0 auto 1.8rem;
-    }
+    .bio { text-align: center; font-size: 1.2rem; margin-bottom: 1.6rem; text-shadow: 0 0 8px rgba(0, 229, 255, 0.3); }
+    .offerings { list-style: none; max-width: 28rem; margin: 0 auto 1.8rem; }
     .offerings li {
       padding: 0.65rem 0;
       border-bottom: 1px solid var(--line);
@@ -148,17 +113,8 @@
       font-weight: 600;
     }
     .offerings li::before { content: "\2726  "; color: var(--ink); }
-
-    .contact {
-      text-align: center;
-      font-size: 1.05rem;
-    }
-    .contact a {
-      color: var(--ink);
-      font-weight: 600;
-      text-shadow: 0 0 8px rgba(0, 229, 255, 0.4);
-    }
-
+    .contact { text-align: center; font-size: 1.05rem; }
+    .contact a { color: var(--ink); font-weight: 600; text-shadow: 0 0 8px rgba(0, 229, 255, 0.4); }
     footer {
       text-align: center;
       padding: 1.5rem 1rem 2rem;
@@ -168,15 +124,9 @@
       font-size: 0.72rem;
       text-shadow: 0 0 8px rgba(0, 229, 255, 0.4);
     }
-
     @media (max-width: 768px) {
-      .crypto-banner {
-        background-attachment: scroll;
-        height: 200px;
-      }
-      .hero {
-        padding-top: 1rem;
-      }
+      .crypto-banner { background-attachment: scroll; height: 200px; }
+      .hero { padding-top: 1rem; }
     }
   </style>
 </head>
@@ -185,10 +135,8 @@
   <canvas id="grid"></canvas>
   <canvas id="pyramid"></canvas>
   <canvas id="sacred"></canvas>
-
   <div class="page-content">
     <div class="crypto-banner" role="img" aria-label="Crypto Control"></div>
-
     <section class="hero">
       <div class="hero-content">
         <h1>The Watchman's Wellness Marketplace<br>Co.</h1>
@@ -196,7 +144,6 @@
         <a class="btn" href="shop.html">Enter</a>
       </div>
     </section>
-
     <section class="section" id="enter">
       <h2>The Watch Continues</h2>
       <p class="bio">The Watchman creates educational materials focused on Biblical study, apocryphal texts, and occult knowledge paired with practical spiritual and wellness resources. Our products include digital books, books, and targeted supplements designed to support focus, health, and expanded awareness.</p>
@@ -214,32 +161,17 @@
         <a href="https://www.facebook.com/TheWatchman88/">Or D.M. Us On Facebook</a>
       </p>
     </section>
-
     <footer>The Watchman ©</footer>
   </div>
-
   <script>
-    // Tiny stars background
     const starsCanvas = document.getElementById('stars);
     const starsCtx = starsCanvas.getContext('2d);
-
-    function resizeStars() {
-      starsCanvas.width = window.innerWidth;
-      starsCanvas.height = window.innerHeight;
-    }
+    function resizeStars() { starsCanvas.width = window.innerWidth; starsCanvas.height = window.innerHeight; }
     resizeStars();
-
     const stars = [];
     for (let i = 0; i < 280; i++) {
-      stars.push({
-        x: Math.random() * window.innerWidth,
-        y: Math.random() * window.innerHeight,
-        r: Math.random() * 1.2 + 0.3,
-        a: Math.random() * 0.6 + 0.2,
-        twinkle: Math.random() * 0.02
-      });
+      stars.push({ x: Math.random() * window.innerWidth, y: Math.random() * window.innerHeight, r: Math.random() * 1.2 + 0.3, a: Math.random() * 0.6 + 0.2, twinkle: Math.random() * 0.02 });
     }
-
     function drawStars() {
       starsCtx.clearRect(0, 0, starsCanvas.width, starsCanvas.height);
       stars.forEach(s => {
@@ -247,231 +179,96 @@
         s.a = Math.max(0.15, Math.min(0.85, s.a));
         starsCtx.beginPath();
         starsCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        starsCtx.fillStyle = `rgba(255, 255, 255, ${s.a})`;
+        starsCtx.fillStyle = "rgba(255, 255, 255, " + s.a + ")";
         starsCtx.fill();
       });
     }
-
-    // Color palette for numbers only
-    const colorPalette = [
-      '#00e5ff', '#00e5ff', '#00e5ff', '#00ffff', '#00ffff', '#0088ff,
-      '#00ff88', '#00ffaa', '#39ff14', '#00ff66,
-      '#ffffff', '#e0ffff', '#f0ffff'
-    ];
-
-    function randomColor() {
-      return colorPalette[Math.floor(Math.random() * colorPalette.length)];
-    }
-
-    // 3D Infinite Perspective Grid (brighter)
+    const colorPalette = ["#00e5ff", "#00e5ff", "#00e5ff", "#00ffff", "#00ffff", "#0088ff", "#00ff88", "#00ffaa", "#39ff14", "#00ff66", "#ffffff", "#e0ffff", "#f0ffff"];
+    function randomColor() { return colorPalette[Math.floor(Math.random() * colorPalette.length)]; }
     const gridCanvas = document.getElementById('grid);
     const gridCtx = gridCanvas.getContext('2d);
-
-    function resizeGrid() {
-      gridCanvas.width = window.innerWidth;
-      gridCanvas.height = window.innerHeight;
-    }
+    function resizeGrid() { gridCanvas.width = window.innerWidth; gridCanvas.height = window.innerHeight; }
     resizeGrid();
-
     let gridTime = 0;
-
     function drawGrid() {
       gridCtx.clearRect(0, 0, gridCanvas.width, gridCanvas.height);
-      const w = gridCanvas.width;
-      const h = gridCanvas.height;
-      const vpX = w / 2;
-      const vpY = h * 0.55;
-
-      gridCtx.strokeStyle = 'rgba(0, 229, 255, 0.55)';
-      gridCtx.lineWidth = 1.2;
-      gridCtx.shadowBlur = 6;
-      gridCtx.shadowColor = '#00e5ff';
-
+      const w = gridCanvas.width, h = gridCanvas.height, vpX = w / 2, vpY = h * 0.55;
+      gridCtx.strokeStyle = 'rgba(0, 229, 255, 0.55)'; gridCtx.lineWidth = 1.2; gridCtx.shadowBlur = 6; gridCtx.shadowColor = '#00e5ff';
       const numHoriz = 22;
       for (let i = 0; i < numHoriz; i++) {
         const t = (i / numHoriz) + (gridTime * 0.0035) % 1;
         const y = h - (t * t) * (h - vpY + 40);
         if (y < vpY - 20) continue;
-
         const spread = (h - y) * 1.8;
-        gridCtx.beginPath();
-        gridCtx.moveTo(vpX - spread, y);
-        gridCtx.lineTo(vpX + spread, y);
-        gridCtx.stroke();
+        gridCtx.beginPath(); gridCtx.moveTo(vpX - spread, y); gridCtx.lineTo(vpX + spread, y); gridCtx.stroke();
       }
-
       const numVert = 18;
       for (let i = -numVert / 2; i <= numVert / 2; i++) {
         const offset = (i / (numVert / 2)) * w * 0.9;
-        gridCtx.beginPath();
-        gridCtx.moveTo(vpX + offset, h);
-        gridCtx.lineTo(vpX, vpY);
-        gridCtx.stroke();
+        gridCtx.beginPath(); gridCtx.moveTo(vpX + offset, h); gridCtx.lineTo(vpX, vpY); gridCtx.stroke();
       }
-
       gridTime += 1;
     }
-
-    // Binary Pyramid with eye in the gap between crypto banner and title
     const pyrCanvas = document.getElementById('pyramid);
     const pyrCtx = pyrCanvas.getContext('2d);
-
-    function resizePyr() {
-      pyrCanvas.width = window.innerWidth;
-      pyrCanvas.height = window.innerHeight;
-    }
+    function resizePyr() { pyrCanvas.width = window.innerWidth; pyrCanvas.height = window.innerHeight; }
     resizePyr();
-
     let pyramidTime = 0;
-
     function drawPyramid() {
       pyrCtx.clearRect(0, 0, pyrCanvas.width, pyrCanvas.height);
-      const w = pyrCanvas.width;
-      const h = pyrCanvas.height;
-      const centerX = w / 2;
-
-      const maxRows = 16;
-      const charSize = Math.min(20, w / 42);
-      const rowHeight = charSize * 1.2;
-
-      // Target eye around y = 250 so it sits in the gap under the 280px banner and above the title
-      const targetEyeY = 255;
-      const baseY = targetEyeY + charSize * 2.2 + (maxRows * rowHeight);
-
-      pyrCtx.font = `${charSize}px Share Tech Mono, monospace`;
-      pyrCtx.textAlign = 'center';
-      pyrCtx.textBaseline = 'middle';
-
+      const w = pyrCanvas.width, h = pyrCanvas.height, centerX = w / 2;
+      const maxRows = 16, charSize = Math.min(20, w / 42), rowHeight = charSize * 1.2;
+      const targetEyeY = 255, baseY = targetEyeY + charSize * 2.2 + (maxRows * rowHeight);
+      pyrCtx.font = charSize + "px Share Tech Mono, monospace"; pyrCtx.textAlign = 'center'; pyrCtx.textBaseline = 'middle';
       let apexY = 0;
-
       for (let row = 0; row < maxRows; row++) {
-        const count = row + 1;
-        const y = baseY - (maxRows - row) * rowHeight;
+        const count = row + 1, y = baseY - (maxRows - row) * rowHeight;
         if (row === 0) apexY = y;
-        const spacing = charSize * 1.08;
-        const startX = centerX - ((count - 1) * spacing) / 2;
-
+        const spacing = charSize * 1.08, startX = centerX - ((count - 1) * spacing) / 2;
         for (let col = 0; col < count; col++) {
           const x = startX + col * spacing + Math.sin(pyramidTime * 0.05 + row + col) * 0.5;
-          const bit = Math.random() > 0.5 ? '1' : '0';
-          const colr = randomColor();
-          pyrCtx.fillStyle = colr;
-          pyrCtx.shadowBlur = 10;
-          pyrCtx.shadowColor = colr;
+          const bit = Math.random() > 0.5 ? '1' : '0', colr = randomColor();
+          pyrCtx.fillStyle = colr; pyrCtx.shadowBlur = 10; pyrCtx.shadowColor = colr;
           pyrCtx.globalAlpha = 0.68 + Math.random() * 0.25;
           pyrCtx.fillText(bit, x, y);
         }
       }
-      pyrCtx.globalAlpha = 1;
-      pyramidTime += 1;
-
-      // Eye positioned in the gap under the crypto banner, above the word Watchman
-      const eyeY = targetEyeY;
-      const eyeSize = charSize * 2.4;
-
-      pyrCtx.save();
-      pyrCtx.globalAlpha = 0.78;
-      pyrCtx.shadowBlur = 22;
-      pyrCtx.shadowColor = '#00ffff';
-      pyrCtx.strokeStyle = '#00ffff';
-      pyrCtx.fillStyle = 'rgba(0, 255, 255, 0.20)';
-      pyrCtx.lineWidth = 1.7;
-
-      pyrCtx.beginPath();
-      pyrCtx.ellipse(centerX, eyeY, eyeSize * 0.9, eyeSize * 0.42, 0, 0, Math.PI * 2);
-      pyrCtx.stroke();
-      pyrCtx.fill();
-
-      pyrCtx.beginPath();
-      pyrCtx.arc(centerX, eyeY, eyeSize * 0.22, 0, Math.PI * 2);
-      pyrCtx.fillStyle = '#00ffff';
-      pyrCtx.globalAlpha = 0.92;
-      pyrCtx.fill();
-
-      pyrCtx.beginPath();
-      pyrCtx.arc(centerX, eyeY, eyeSize * 0.1, 0, Math.PI * 2);
-      pyrCtx.fillStyle = '#000000';
-      pyrCtx.fill();
-
-      pyrCtx.beginPath();
-      pyrCtx.arc(centerX - eyeSize * 0.06, eyeY - eyeSize * 0.05, eyeSize * 0.04, 0, Math.PI * 2);
-      pyrCtx.fillStyle = '#ffffff';
-      pyrCtx.globalAlpha = 0.7;
-      pyrCtx.fill();
-
+      pyrCtx.globalAlpha = 1; pyramidTime += 1;
+      const eyeY = targetEyeY, eyeSize = charSize * 2.4;
+      pyrCtx.save(); pyrCtx.globalAlpha = 0.78; pyrCtx.shadowBlur = 22; pyrCtx.shadowColor = '#00ffff';
+      pyrCtx.strokeStyle = '#00ffff'; pyrCtx.fillStyle = 'rgba(0, 255, 255, 0.20)'; pyrCtx.lineWidth = 1.7;
+      pyrCtx.beginPath(); pyrCtx.ellipse(centerX, eyeY, eyeSize * 0.9, eyeSize * 0.42, 0, 0, Math.PI * 2); pyrCtx.stroke(); pyrCtx.fill();
+      pyrCtx.beginPath(); pyrCtx.arc(centerX, eyeY, eyeSize * 0.22, 0, Math.PI * 2); pyrCtx.fillStyle = '#00ffff'; pyrCtx.globalAlpha = 0.92; pyrCtx.fill();
+      pyrCtx.beginPath(); pyrCtx.arc(centerX, eyeY, eyeSize * 0.1, 0, Math.PI * 2); pyrCtx.fillStyle = '#000000'; pyrCtx.fill();
+      pyrCtx.beginPath(); pyrCtx.arc(centerX - eyeSize * 0.06, eyeY - eyeSize * 0.05, eyeSize * 0.04, 0, Math.PI * 2); pyrCtx.fillStyle = '#ffffff'; pyrCtx.globalAlpha = 0.7; pyrCtx.fill();
       pyrCtx.restore();
     }
-
-    // Brighter floating sacred numbers
     const sacredCanvas = document.getElementById('sacred);
     const sacredCtx = sacredCanvas.getContext('2d);
-
-    function resizeSacred() {
-      sacredCanvas.width = window.innerWidth;
-      sacredCanvas.height = window.innerHeight;
-    }
+    function resizeSacred() { sacredCanvas.width = window.innerWidth; sacredCanvas.height = window.innerHeight; }
     resizeSacred();
-
-    const sacredNums = [
-      '1','1','2','3','5','8','13','21','34','55','89','144,
-      '3','6','9','12','24','36','72','108','144','216','432,
-      '7','11','13','22','33','40','49','77','111','222','333'
-    ];
-
+    const sacredNums = ["1","1","2","3","5","8","13","21","34","55","89","144","3","6","9","12","24","36","72","108","144","216","432","7","11","13","22","33","40","49","77","111","222","333"];
     const particles = [];
     for (let i = 0; i < 48; i++) {
-      particles.push([
-        x: Math.random() * window.innerWidth,
-        y: Math.random() * window.innerHeight,
-        vx: (Math.random() - 0.5) * 0.42,
-        vy: (Math.random() - 0.5) * 0.42,
-        num: sacredNums[Math.floor(Math.random() * sacredNums.length)],
-        size: 12 + Math.random() * 16,
-        opacity: 0.32 + Math.random() * 0.38,
-        rot: Math.random() * Math.PI * 2,
-        rotSpeed: (Math.random() - 0.5) * 0.008,
-        color: randomColor()
-      });
+      particles.push({ x: Math.random() * window.innerWidth, y: Math.random() * window.innerHeight, vx: (Math.random() - 0.5) * 0.42, vy: (Math.random() - 0.5) * 0.42, num: sacredNums[Math.floor(Math.random() * sacredNums.length)], size: 12 + Math.random() * 16, opacity: 0.32 + Math.random() * 0.38, rot: Math.random() * Math.PI * 2, rotSpeed: (Math.random() - 0.5) * 0.008, color: randomColor() });
     }
-
     function drawSacred() {
       sacredCtx.clearRect(0, 0, sacredCanvas.width, sacredCanvas.height);
       particles.forEach(p => {
-        p.x += p.vx;
-        p.y += p.vy;
-        p.rot += p.rotSpeed;
-
+        p.x += p.vx; p.y += p.vy; p.rot += p.rotSpeed;
         if (p.x < -60) p.x = sacredCanvas.width + 60;
         if (p.x > sacredCanvas.width + 60) p.x = -60;
         if (p.y < -60) p.y = sacredCanvas.height + 60;
         if (p.y > sacredCanvas.height + 60) p.y = -60;
-
-        sacredCtx.save();
-        sacredCtx.translate(p.x, p.y);
-        sacredCtx.rotate(p.rot);
-        sacredCtx.font = `${p.size}px Orbitron, Share Tech Mono, monospace`;
-        sacredCtx.fillStyle = p.color;
-        sacredCtx.globalAlpha = p.opacity;
-        sacredCtx.shadowBlur = 9;
-        sacredCtx.shadowColor = p.color;
-        sacredCtx.textAlign = 'center';
-        sacredCtx.textBaseline = 'middle';
-        sacredCtx.fillText(p.num, 0, 0);
-        sacredCtx.restore();
+        sacredCtx.save(); sacredCtx.translate(p.x, p.y); sacredCtx.rotate(p.rot);
+        sacredCtx.font = p.size + "px Orbitron, Share Tech Mono, monospace";
+        sacredCtx.fillStyle = p.color; sacredCtx.globalAlpha = p.opacity; sacredCtx.shadowBlur = 9; sacredCtx.shadowColor = p.color;
+        sacredCtx.textAlign = 'center'; sacredCtx.textBaseline = 'middle';
+        sacredCtx.fillText(p.num, 0, 0); sacredCtx.restore();
       });
     }
-
-    setInterval(drawStars, 50);
-    setInterval(drawGrid, 30);
-    setInterval(drawPyramid, 140);
-    setInterval(drawSacred, 40);
-
-    window.addEventListener('resize', () => {
-      resizeStars();
-      resizeGrid();
-      resizePyr();
-      resizeSacred();
-    });
+    setInterval(drawStars, 50); setInterval(drawGrid, 30); setInterval(drawPyramid, 140); setInterval(drawSacred, 40);
+    window.addEventListener('resize', () => { resizeStars(); resizeGrid(); resizePyr(); resizeSacred(); });
   </script>
 </body>
 </html>
