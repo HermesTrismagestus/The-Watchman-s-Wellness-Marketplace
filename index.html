@@ -165,7 +165,7 @@
   </div>
   <script>
     const starsCanvas = document.getElementById("stars");
-    const starsCtx = starsCanvas.getContext('2d);
+    const starsCtx = starsCanvas.getContext('2d');
     function resizeStars() { starsCanvas.width = window.innerWidth; starsCanvas.height = window.innerHeight; }
     resizeStars();
     const stars = [];
@@ -186,7 +186,7 @@
     const colorPalette = ["#00e5ff", "#00e5ff", "#00e5ff", "#00ffff", "#00ffff", "#0088ff", "#00ff88", "#00ffaa", "#39ff14", "#00ff66", "#ffffff", "#e0ffff", "#f0ffff"];
     function randomColor() { return colorPalette[Math.floor(Math.random() * colorPalette.length)]; }
     const gridCanvas = document.getElementById("grid");
-    const gridCtx = gridCanvas.getContext('2d);
+    const gridCtx = gridCanvas.getContext('2d');
     function resizeGrid() { gridCanvas.width = window.innerWidth; gridCanvas.height = window.innerHeight; }
     resizeGrid();
     let gridTime = 0;
@@ -210,7 +210,7 @@
       gridTime += 1;
     }
     const pyrCanvas = document.getElementById("pyramid");
-    const pyrCtx = pyrCanvas.getContext('2d);
+    const pyrCtx = pyrCanvas.getContext('2d');
     function resizePyr() { pyrCanvas.width = window.innerWidth; pyrCanvas.height = window.innerHeight; }
     resizePyr();
     let pyramidTime = 0;
@@ -244,7 +244,7 @@
       pyrCtx.restore();
     }
     const sacredCanvas = document.getElementById("sacred");
-    const sacredCtx = sacredCanvas.getContext('2d);
+    const sacredCtx = sacredCanvas.getContext('2d');
     function resizeSacred() { sacredCanvas.width = window.innerWidth; sacredCanvas.height = window.innerHeight; }
     resizeSacred();
     const sacredNums = ["1","1","2","3","5","8","13","21","34","55","89","144","3","6","9","12","24","36","72","108","144","216","432","7","11","13","22","33","40","49","77","111","222","333"];
