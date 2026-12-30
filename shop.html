@@ -97,6 +97,7 @@
       margin-bottom: 1.2rem;
       text-shadow: 0 0 10px rgba(0, 255, 255, 0.55);
     }
+    .products.featured-stack { grid-template-columns: 1fr; }
     .products {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -170,13 +171,20 @@
       <!-- Number One: The Book -->
       <div class="category">
         <h2>Featured Book</h2>
-        <div class="products">
+        <div class="products featured-stack">
           <div class="product">
             <img src="placeholder.jpg" alt="The Secret Teachings of All Ages">
             <h3>The Secret Teachings Of All Ages</h3>
             <p>Manly P. Hall (1928, Copyright not renewed). Encyclopedic outline of Masonic, Hermetic, Qabbalistic and Rosicrucian symbolical philosophy. Digital PDF download.</p>
-            <p class="price">$19</p>
+            <p class="price">$20.00</p>
             <a href="https://buy.stripe.com/your-book-link" class="btn">Get Instant Access</a>
+          </div>
+          <div class="product">
+            <img src="placeholder.jpg" alt="The Watchman's Unveiled Prophecy Pack">
+            <h3>The Watchman's Unveiled Prophecy Pack</h3>
+            <p>Ancient wisdom, sacred geometry, sacred symbolism, and the oldest apocryphal writings, set beside frequencies, digital control, and the end times. Digital PDF download.</p>
+            <p class="price">$45.00</p>
+            <a href="https://buy.stripe.com/your-prophecy-pack-link" class="btn">Get Instant Access</a>
           </div>
         </div>
       </div>
